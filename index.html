@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> 啓仲哥的 消防水系統速算機</title>
+    <title>啓仲哥的 消防水系統計算機 測試版</title>
     
     <!-- 引入 Tailwind CSS (樣式庫) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -380,7 +380,7 @@
                 psOutletHeight: 45, psRoofTankHeight: 50,
                 psAutoMode: true, psJockeyStop: 7.5, psJockeyDiff: 0.8, psMainGap: 0.7,
                 psEnableBackup: false, psBackupGap: 0.5,
-                // 泡沫滅火系統
+                // 泡沫滅火系統 (設計容量 + 放射後採集還原檢查)
                 foamMode: 'fixed',      // 'fixed' | 'mobile'
                 foamLiquidType: 'afff', // 'afff' (3.7) | 'protein' (6.5) | 'synthetic' (8.0)
                 foamRatio: 3,           // 3 (%) | 6 (%)
@@ -391,6 +391,22 @@
                 foamMobileCount: 2,     // 移動式瞄子數
                 foamMobileFlow: 100,    // 單支放水量 (L/min)
                 foamMobileMin: 15,      // 15分鐘
+                // 泡沫放射後採集還原檢查 (消防安全設備檢修基準 第七章)
+                foamTestVolMl: 1000,         // 採集容器容積 V (mL: 1000 / 1400)
+                foamTestTareG: 150,          // 空桶重量 W0 (g)
+                foamTestGrossG: 310,         // 滿桶泡沫總重 W1 (g)
+                foamDrainMode: 'direct',     // 'direct' (直接計時) | 'interp' (兩點刻度線性內插)
+                foamDrainSec: 95,            // 直接實測 25% 還原時間 (秒)
+                foamDrainT1: 60,             // 內插點 1 時間 (秒)
+                foamDrainV1: 28,             // 內插點 1 還原量 (mL)
+                foamDrainT2: 120,            // 內插點 2 時間 (秒)
+                foamDrainV2: 52,             // 內插點 2 還原量 (mL)
+                foamConcMode: 'brix',        // 'direct' (直填%) | 'brix' (糖度計檢量線反算)
+                foamConcDirectPct: 3.1,      // 直填實測濃度 (%)
+                foamBrixWater: 0.0,          // 0% 清水糖度值 B0
+                foamBrixStd: 1.5,            // 設計標準液 (3%/6%) 糖度值 Bstd
+                foamBrixSample: 1.55,        // 現場泡沫樣本糖度值 Bsample
+                foamConcTolMode: 'code',     // 'code' (3%:2.8~3.9 / 6%:5.5~7.0) | 'pm10' (±10%)
                 // 連結送水管與中繼幫浦
                 spBuildingHeight: 68,   // 建築物高度 (m)
                 spPipeSize: '100A',     // 主立管口徑
@@ -1163,7 +1179,16 @@
             const [showRaftDetailTable, setShowRaftDetailTable] = useState(false);
             const [cellDimL, setCellDimL] = useState('');
             const [cellDimW, setCellDimW] = useState('');
+            // 泡沫還原現場碼表狀態
+            const [swRunning, setSwRunning] = useState(false);
+            const [swSec, setSwSec] = useState(0);
             const fileInputRef = useRef(null);
+
+            useEffect(() => {
+                if (!swRunning) return;
+                const timer = setInterval(() => setSwSec(s => s + 1), 1000);
+                return () => clearInterval(timer);
+            }, [swRunning]);
 
             const showToast = (msg) => {
                 setToastMsg(msg);
@@ -1433,6 +1458,87 @@
                     return { flowLpm, dischargeL, pipeL: 0, totalSolutionL, concentrateL, pureWaterL, ratePerM2: 0, mins, safetyMult };
                 }
             }, [sys.foamMode, sys.foamLiquidType, sys.foamRatio, sys.foamArea, sys.foamDuration, sys.foamPipeVolL, sys.foamSafetyPct, sys.foamMobileCount, sys.foamMobileFlow, sys.foamMobileMin]);
+
+            // --- 7.5b 泡沫放射後採集還原檢查計算 (發泡倍率、25%還原時間、糖度計混合比) ---
+            const foamTestCalc = useMemo(() => {
+                const V = Math.max(1, Number(sys.foamTestVolMl ?? 1000) || 1000);
+                const w0 = Math.max(0, Number(sys.foamTestTareG ?? 150) || 0);
+                const w1 = Math.max(0, Number(sys.foamTestGrossG ?? 310) || 0);
+                const netG = Math.max(0, w1 - w0); // 泡沫淨重 (g ≈ mL)
+                const expansionRatio = netG > 0 ? V / netG : 0;
+                const target25Ml = netG * 0.25;
+
+                // 發泡倍率標準：低發泡均須 ≥ 5 倍
+                const minExpansion = 5.0;
+                const expansionOk = netG > 0 && expansionRatio >= minExpansion;
+
+                // 25% 還原時間 (直接計時 或 檢修基準兩點線性內插)
+                const drainMode = sys.foamDrainMode || 'direct';
+                let drainTimeSec = 0;
+                let interpValid = true;
+                if (drainMode === 'interp') {
+                    const t1 = Number(sys.foamDrainT1 ?? 60) || 0;
+                    const v1 = Number(sys.foamDrainV1 ?? 28) || 0;
+                    const t2 = Number(sys.foamDrainT2 ?? 120) || 0;
+                    const v2 = Number(sys.foamDrainV2 ?? 52) || 0;
+                    if (v2 > v1 && t2 > t1) {
+                        drainTimeSec = t1 + (t2 - t1) * ((target25Ml - v1) / (v2 - v1));
+                        if (target25Ml < v1 || target25Ml > v2) interpValid = false; // 外插提醒
+                    } else {
+                        interpValid = false;
+                    }
+                } else {
+                    drainTimeSec = Math.max(0, Number(sys.foamDrainSec ?? 95) || 0);
+                }
+
+                // 25% 還原時間法定標準 (蛋白質/水成膜 ≥ 60秒；合成界面活性劑 ≥ 30秒)
+                const minDrainSec = sys.foamLiquidType === 'synthetic' ? 30 : 60;
+                const drainOk = drainTimeSec >= minDrainSec;
+
+                // 混合比率 (直接輸入 或 糖度計 Brix 檢量線線性反算)
+                const designRatio = Number(sys.foamRatio) || 3;
+                const concMode = sys.foamConcMode || 'brix';
+                let measuredConcPct = 0;
+                if (concMode === 'brix') {
+                    const b0 = Number(sys.foamBrixWater ?? 0) || 0;
+                    const bStd = Number(sys.foamBrixStd ?? 1.5) || 0;
+                    const bSam = Number(sys.foamBrixSample ?? 1.55) || 0;
+                    measuredConcPct = bStd > b0 ? designRatio * ((bSam - b0) / (bStd - b0)) : 0;
+                } else {
+                    measuredConcPct = Math.max(0, Number(sys.foamConcDirectPct ?? designRatio) || 0);
+                }
+
+                // 混合比容許範圍 (依認可基準或設計值±10%)
+                const tolMode = sys.foamConcTolMode || 'code';
+                let concMin, concMax;
+                if (tolMode === 'pm10') {
+                    concMin = Number((designRatio * 0.9).toFixed(2));
+                    concMax = Number((designRatio * 1.1).toFixed(2));
+                } else {
+                    concMin = designRatio === 6 ? 5.5 : 2.8;
+                    concMax = designRatio === 6 ? 7.0 : 3.9;
+                }
+                const concOk = measuredConcPct >= concMin && measuredConcPct <= concMax;
+
+                const allPass = expansionOk && drainOk && concOk;
+                const liquidName = sys.foamLiquidType === 'protein' ? '蛋白質泡沫' : sys.foamLiquidType === 'synthetic' ? '合成界面活性劑泡沫' : '水成膜泡沫 (AFFF)';
+
+                const copyReportText = [
+                    `【泡沫滅火設備放射試驗 — 採集還原檢查紀錄】(${new Date().toLocaleDateString('zh-TW')})`,
+                    `藥劑種類：${liquidName} (${designRatio}%型) ｜ 採集桶容積：${V} mL`,
+                    `1. 發泡倍率：${V} ÷ (${w1} - ${w0}) = ${expansionRatio.toFixed(2)} 倍 (標準 ≥ ${minExpansion}倍) → ${expansionOk ? '合格' : '不合格'}`,
+                    `2. 25%還原時間 (目標析出量 ${target25Ml.toFixed(1)} mL)：實測 ${drainTimeSec.toFixed(1)} 秒 (${(drainTimeSec / 60).toFixed(2)} 分) (標準 ≥ ${minDrainSec}秒) → ${drainOk ? '合格' : '不合格'}`,
+                    `3. 混合比率 (${concMode === 'brix' ? '糖度計法' : '直測法'})：實測 ${measuredConcPct.toFixed(2)}% (容許 ${concMin}% ~ ${concMax}%) → ${concOk ? '合格' : '不合格'}`,
+                    `綜合判定：${allPass ? '✓ 全部合格 (OK)' : '✗ 有項目未達標 (NG)'}`
+                ].join('\n');
+
+                return {
+                    V, w0, w1, netG, expansionRatio, minExpansion, expansionOk,
+                    target25Ml, drainMode, drainTimeSec, interpValid, minDrainSec, drainOk,
+                    designRatio, concMode, measuredConcPct, concMin, concMax, concOk,
+                    allPass, liquidName, copyReportText
+                };
+            }, [sys.foamLiquidType, sys.foamRatio, sys.foamTestVolMl, sys.foamTestTareG, sys.foamTestGrossG, sys.foamDrainMode, sys.foamDrainSec, sys.foamDrainT1, sys.foamDrainV1, sys.foamDrainT2, sys.foamDrainV2, sys.foamConcMode, sys.foamConcDirectPct, sys.foamBrixWater, sys.foamBrixStd, sys.foamBrixSample, sys.foamConcTolMode]);
 
             // --- 7.6 屋頂水塔 / RC水箱 / 中繼水箱 (支援側出/底出、3種管徑基準、3種法規合併規則) ---
             const roofCalc = useMemo(() => {
@@ -2078,6 +2184,35 @@
                                 </section>
                             )}
 
+                            {/* 6. 泡沫滅火設備容量與放射還原檢查 (若系統為泡沫或有併計時顯示) */}
+                            {(sys.systemCategory === 'foam' || sys.useFoamInReq) && (
+                                <section className="print-break-inside-avoid">
+                                    <h2 className="text-base font-bold bg-slate-100 px-3 py-1.5 border-l-4 border-orange-600 mb-3">六、泡沫滅火設備容量與放射採集還原檢查</h2>
+                                    <table className="w-full text-xs border-collapse border border-slate-300">
+                                        <tbody>
+                                            <tr className="border-b border-slate-300">
+                                                <td className="p-2 bg-slate-50 font-semibold w-1/4">原液種類與濃度</td>
+                                                <td className="p-2 w-1/4">{foamTestCalc.liquidName} ({foamTestCalc.designRatio}%型)</td>
+                                                <td className="p-2 bg-slate-50 font-semibold w-1/4">原液儲存 / 純水量</td>
+                                                <td className="p-2 font-mono w-1/4">{Math.ceil(foamCalc.concentrateL)} L / {(foamCalc.pureWaterL / 1000).toFixed(2)} m³</td>
+                                            </tr>
+                                            <tr className="border-b border-slate-300">
+                                                <td className="p-2 bg-slate-50 font-semibold">發泡倍率檢核 (≥5倍)</td>
+                                                <td className="p-2 font-mono">{foamTestCalc.expansionRatio.toFixed(2)} 倍 ({foamTestCalc.expansionOk ? '合格' : '不合格'})</td>
+                                                <td className="p-2 bg-slate-50 font-semibold">25%還原時間 (≥{foamTestCalc.minDrainSec}秒)</td>
+                                                <td className="p-2 font-mono">{foamTestCalc.drainTimeSec.toFixed(1)} 秒 ({foamTestCalc.drainOk ? '合格' : '不合格'})</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="p-2 bg-slate-50 font-semibold">混合比率 ({foamTestCalc.concMin}~{foamTestCalc.concMax}%)</td>
+                                                <td className="p-2 font-mono">{foamTestCalc.measuredConcPct.toFixed(2)}% ({foamTestCalc.concOk ? '合格' : '不合格'})</td>
+                                                <td className="p-2 bg-slate-50 font-semibold">放射採集綜合判定</td>
+                                                <td className={`p-2 font-bold ${foamTestCalc.allPass ? 'text-green-700' : 'text-red-700'}`}>{foamTestCalc.allPass ? '✓ 合格' : '✗ 不合格'}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+                            )}
+
                             {/* 簽章欄 */}
                             <div className="pt-6 mt-6 border-t border-slate-300 grid grid-cols-3 gap-6 text-xs text-slate-500 print-break-inside-avoid">
                                 <div className="border-b border-slate-400 pb-6">設計／計算人：{project.designer}</div>
@@ -2111,7 +2246,7 @@
                                 <div className="flex-1 w-full">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <Activity className="w-6 h-6 text-blue-600 flex-shrink-0" />
-                                        <h1 className="text-xl md:text-2xl font-bold text-gray-800">啓仲哥的 消防水系統速算機</h1>
+                                        <h1 className="text-xl md:text-2xl font-bold text-gray-800">啓仲哥的 消防水系統計算機</h1>
                                         <span className="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">測試版</span>
                                         <span className="text-[11px] text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full no-print">● 自動暫存</span>
                                     </div>
@@ -3942,7 +4077,215 @@
                                         <div><strong>法規設計備忘：</strong></div>
                                         <div>• 固定式泡沫頭防護面積每顆原則 9m² 以下（一般停車空間 100m² 放射區約配置 11~12 顆）；放射壓力原則 1.0 kgf/cm² 以上。</div>
                                         <div>• 移動式泡沫瞄子放射壓力須達 <strong>3.5 kgf/cm²</strong> 以上，並使用低發泡原液。</div>
-                                        <div>• 若需與消防蓄水池合計，可在「水塔 & 水池」分頁的「滅火設備加總」中勾選「併計泡沫純水量」。</div>
+                                        <div>• 若需與消防蓄水池合計，可在「水塔 & 水池」分頁的「多系統水源合計表」中勾選「併計泡沫純水量」。</div>
+                                    </div>
+                                </div>
+
+                                {/* Block 2: 泡沫放射後採集還原與混合比檢查 (消防安全設備檢修基準 第七章) */}
+                                <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 space-y-5">
+                                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b">
+                                        <div>
+                                            <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
+                                                <CheckCircle className="w-5 h-5 text-emerald-600" />
+                                                泡沫放射後採集還原檢查 (發泡倍率・25%還原時間・混合比)
+                                            </h3>
+                                            <p className="text-xs text-slate-500 mt-0.5">
+                                                依據《消防安全設備及必要檢修項目檢修基準》第七章 泡沫滅火設備綜合檢查（自動連動上方藥劑：{foamTestCalc.liquidName} / {foamTestCalc.designRatio}%型）
+                                            </p>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <span className={`px-3 py-1 rounded-full text-xs font-bold text-white ${foamTestCalc.allPass ? 'bg-green-600' : 'bg-red-600'}`}>
+                                                {foamTestCalc.allPass ? '✓ 綜合判定：合格' : '✗ 綜合判定：未達標'}
+                                            </span>
+                                            <button
+                                                onClick={() => { navigator.clipboard?.writeText(foamTestCalc.copyReportText); showToast('已複製泡沫放射採集檢查紀錄！'); }}
+                                                className="flex items-center gap-1 px-3 py-1.5 bg-slate-800 text-white text-xs font-semibold rounded-lg hover:bg-slate-700"
+                                            >
+                                                <Copy className="w-3.5 h-3.5" /> 複製檢查紀錄
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {/* 1. 發泡倍率測定 */}
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                                        <div className="bg-slate-50 p-4 rounded-xl border space-y-3">
+                                            <div className="flex justify-between items-center">
+                                                <span className="text-sm font-bold text-slate-800">1. 發泡倍率測定</span>
+                                                <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${foamTestCalc.expansionOk ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                                    {foamTestCalc.expansionOk ? '✓ 合格 (≥5倍)' : '✗ 不足 5 倍'}
+                                                </span>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-2 text-xs">
+                                                <div>
+                                                    <label className="text-gray-500 block mb-1">容器容積(mL)</label>
+                                                    <input type="number" step="100" value={sys.foamTestVolMl ?? 1000} onChange={e => updateSys({ foamTestVolMl: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono" />
+                                                    <div className="flex gap-1 mt-1 text-[10px]">
+                                                        <button onClick={() => updateSys({ foamTestVolMl: 1000 })} className="px-1 bg-white border rounded hover:bg-blue-50">1000</button>
+                                                        <button onClick={() => updateSys({ foamTestVolMl: 1400 })} className="px-1 bg-white border rounded hover:bg-blue-50">1400</button>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label className="text-gray-500 block mb-1">空桶重 W₀(g)</label>
+                                                    <input type="number" step="1" value={sys.foamTestTareG ?? 150} onChange={e => updateSys({ foamTestTareG: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono" />
+                                                    <span className="text-[10px] text-slate-400">歸零秤填 0</span>
+                                                </div>
+                                                <div>
+                                                    <label className="text-gray-500 block mb-1">滿桶重 W₁(g)</label>
+                                                    <input type="number" step="1" value={sys.foamTestGrossG ?? 310} onChange={e => updateSys({ foamTestGrossG: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono" />
+                                                    <span className="text-[10px] text-slate-400">淨重 {foamTestCalc.netG.toFixed(0)}g</span>
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded-lg border flex justify-between items-center">
+                                                <div>
+                                                    <div className="text-[11px] text-slate-500">發泡倍率 = V ÷ (W₁ - W₀)</div>
+                                                    <div className={`font-mono font-bold text-2xl ${foamTestCalc.expansionOk ? 'text-green-700' : 'text-red-600'}`}>
+                                                        {foamTestCalc.expansionRatio.toFixed(2)} <span className="text-xs font-normal">倍</span>
+                                                    </div>
+                                                </div>
+                                                <div className="text-right bg-blue-50 border border-blue-200 px-2.5 py-1.5 rounded-lg">
+                                                    <div className="text-[10px] text-blue-700">25% 還原目標液量</div>
+                                                    <div className="font-mono font-bold text-base text-blue-800">{foamTestCalc.target25Ml.toFixed(1)} mL</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* 2. 25% 還原時間測定 (直接計時碼表 / 兩點內插法) */}
+                                        <div className="bg-slate-50 p-4 rounded-xl border space-y-3">
+                                            <div className="flex justify-between items-center">
+                                                <span className="text-sm font-bold text-slate-800">2. 25% 還原時間</span>
+                                                <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${foamTestCalc.drainOk ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                                    {foamTestCalc.drainOk ? `✓ 合格 (≥${foamTestCalc.minDrainSec}秒)` : `✗ 未達 ${foamTestCalc.minDrainSec} 秒`}
+                                                </span>
+                                            </div>
+                                            <div className="flex gap-1 bg-white p-0.5 rounded border text-xs">
+                                                <button onClick={() => updateSys({ foamDrainMode: 'direct' })} className={`flex-1 py-1 rounded font-medium ${foamTestCalc.drainMode === 'direct' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}>直接計時 / 碼表</button>
+                                                <button onClick={() => updateSys({ foamDrainMode: 'interp' })} className={`flex-1 py-1 rounded font-medium ${foamTestCalc.drainMode === 'interp' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}>兩點內插計算</button>
+                                            </div>
+
+                                            {foamTestCalc.drainMode === 'direct' ? (
+                                                <div className="space-y-2 text-xs">
+                                                    <div className="flex items-center gap-2">
+                                                        <label className="text-gray-500 whitespace-nowrap">實測達 {foamTestCalc.target25Ml.toFixed(1)}mL 時間:</label>
+                                                        <input type="number" min="0" step="1" value={sys.foamDrainSec ?? 95} onChange={e => updateSys({ foamDrainSec: e.target.value })} className="w-20 p-1.5 border rounded bg-white font-mono text-sm text-center" />
+                                                        <span>秒</span>
+                                                    </div>
+                                                    {/* 現場碼表 */}
+                                                    <div className="bg-white p-2 rounded border flex items-center justify-between gap-2">
+                                                        <span className="font-mono font-bold text-base text-slate-700">{Math.floor(swSec / 60)}:{String(swSec % 60).padStart(2, '0')} <span className="text-[11px] font-normal text-slate-400">({swSec}s)</span></span>
+                                                        <div className="flex gap-1">
+                                                            <button onClick={() => setSwRunning(r => !r)} className={`px-2 py-1 rounded text-white font-medium ${swRunning ? 'bg-amber-500' : 'bg-blue-600'}`}>{swRunning ? '暫停' : '計時'}</button>
+                                                            <button onClick={() => { setSwRunning(false); updateSys({ foamDrainSec: swSec }); showToast(`已帶入碼表時間 ${swSec} 秒`); }} className="px-2 py-1 rounded bg-emerald-600 text-white font-medium">帶入</button>
+                                                            <button onClick={() => { setSwRunning(false); setSwSec(0); }} className="px-2 py-1 rounded bg-slate-200 text-slate-700">歸零</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="space-y-2 text-xs">
+                                                    <div className="grid grid-cols-2 gap-2">
+                                                        <div className="bg-white p-2 rounded border space-y-1">
+                                                            <div className="font-semibold text-slate-600">前一點 (低於 {foamTestCalc.target25Ml.toFixed(1)}mL)</div>
+                                                            <div className="flex items-center gap-1">
+                                                                <input type="number" value={sys.foamDrainT1 ?? 60} onChange={e => updateSys({ foamDrainT1: e.target.value })} className="w-full p-1 border rounded font-mono" /><span>秒</span>
+                                                                <input type="number" value={sys.foamDrainV1 ?? 28} onChange={e => updateSys({ foamDrainV1: e.target.value })} className="w-full p-1 border rounded font-mono" /><span>mL</span>
+                                                            </div>
+                                                        </div>
+                                                        <div className="bg-white p-2 rounded border space-y-1">
+                                                            <div className="font-semibold text-slate-600">後一點 (高於 {foamTestCalc.target25Ml.toFixed(1)}mL)</div>
+                                                            <div className="flex items-center gap-1">
+                                                                <input type="number" value={sys.foamDrainT2 ?? 120} onChange={e => updateSys({ foamDrainT2: e.target.value })} className="w-full p-1 border rounded font-mono" /><span>秒</span>
+                                                                <input type="number" value={sys.foamDrainV2 ?? 52} onChange={e => updateSys({ foamDrainV2: e.target.value })} className="w-full p-1 border rounded font-mono" /><span>mL</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    {!foamTestCalc.interpValid && <div className="text-[11px] text-amber-700">⚠ 提醒：目標液量 {foamTestCalc.target25Ml.toFixed(1)}mL 未落在 V1~V2 區間內</div>}
+                                                </div>
+                                            )}
+
+                                            <div className="bg-white p-3 rounded-lg border flex justify-between items-center">
+                                                <div>
+                                                    <div className="text-[11px] text-slate-500">25% 還原時間判定結果</div>
+                                                    <div className={`font-mono font-bold text-2xl ${foamTestCalc.drainOk ? 'text-green-700' : 'text-red-600'}`}>
+                                                        {foamTestCalc.drainTimeSec.toFixed(1)} <span className="text-xs font-normal">秒 ({(foamTestCalc.drainTimeSec / 60).toFixed(2)}分)</span>
+                                                    </div>
+                                                </div>
+                                                <div className="text-right text-[11px] text-slate-500">
+                                                    <div>法規下限</div>
+                                                    <strong className="text-slate-700 font-mono">≥ {foamTestCalc.minDrainSec} 秒</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* 3. 混合比率 / 糖度計檢量線檢核 */}
+                                        <div className="bg-slate-50 p-4 rounded-xl border space-y-3">
+                                            <div className="flex justify-between items-center">
+                                                <span className="text-sm font-bold text-slate-800">3. 混合比 (稀釋濃度)</span>
+                                                <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${foamTestCalc.concOk ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                                    {foamTestCalc.concOk ? '✓ 合格' : '✗ 超出範圍'}
+                                                </span>
+                                            </div>
+                                            <div className="flex gap-1 bg-white p-0.5 rounded border text-xs">
+                                                <button onClick={() => updateSys({ foamConcMode: 'brix' })} className={`flex-1 py-1 rounded font-medium ${foamTestCalc.concMode === 'brix' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}>糖度計 Brix 換算</button>
+                                                <button onClick={() => updateSys({ foamConcMode: 'direct' })} className={`flex-1 py-1 rounded font-medium ${foamTestCalc.concMode === 'direct' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}>直接輸入濃度 %</button>
+                                            </div>
+
+                                            {foamTestCalc.concMode === 'brix' ? (
+                                                <div className="grid grid-cols-3 gap-2 text-xs">
+                                                    <div>
+                                                        <label className="text-gray-500 block mb-1">0%清水 B₀</label>
+                                                        <input type="number" step="0.05" value={sys.foamBrixWater ?? 0} onChange={e => updateSys({ foamBrixWater: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono" />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-gray-500 block mb-1">{foamTestCalc.designRatio}%標準液</label>
+                                                        <input type="number" step="0.05" value={sys.foamBrixStd ?? 1.5} onChange={e => updateSys({ foamBrixStd: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono" />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-gray-500 block mb-1">現場樣本</label>
+                                                        <input type="number" step="0.05" value={sys.foamBrixSample ?? 1.55} onChange={e => updateSys({ foamBrixSample: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono" />
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="flex items-center gap-2 text-xs">
+                                                    <label className="text-gray-500">實測混合濃度:</label>
+                                                    <input type="number" step="0.1" value={sys.foamConcDirectPct ?? foamTestCalc.designRatio} onChange={e => updateSys({ foamConcDirectPct: e.target.value })} className="w-24 p-1.5 border rounded bg-white font-mono text-sm" />
+                                                    <span>%</span>
+                                                </div>
+                                            )}
+
+                                            <div className="flex items-center justify-between text-[11px] text-slate-600">
+                                                <span>容許基準：</span>
+                                                <div className="flex gap-1">
+                                                    <button onClick={() => updateSys({ foamConcTolMode: 'code' })} className={`px-2 py-0.5 rounded border ${(sys.foamConcTolMode || 'code') === 'code' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white'}`}>
+                                                        認可基準 ({foamTestCalc.designRatio === 6 ? '5.5~7.0%' : '2.8~3.9%'})
+                                                    </button>
+                                                    <button onClick={() => updateSys({ foamConcTolMode: 'pm10' })} className={`px-2 py-0.5 rounded border ${sys.foamConcTolMode === 'pm10' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white'}`}>
+                                                        設計值 ±10%
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div className="bg-white p-3 rounded-lg border flex justify-between items-center">
+                                                <div>
+                                                    <div className="text-[11px] text-slate-500">換算實測混合濃度</div>
+                                                    <div className={`font-mono font-bold text-2xl ${foamTestCalc.concOk ? 'text-green-700' : 'text-red-600'}`}>
+                                                        {foamTestCalc.measuredConcPct.toFixed(2)} <span className="text-xs font-normal">%</span>
+                                                    </div>
+                                                </div>
+                                                <div className="text-right text-[11px] text-slate-500">
+                                                    <div>合格區間</div>
+                                                    <strong className="text-slate-700 font-mono">{foamTestCalc.concMin}~{foamTestCalc.concMax}%</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* 檢修基準對照速查表 */}
+                                    <div className="bg-slate-50 rounded-lg border p-3 text-xs text-slate-600">
+                                        <div className="font-bold text-slate-700 mb-1.5">台灣《泡沫滅火設備檢修基準》放射試驗判定標準速查：</div>
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                            <div className="bg-white p-2 rounded border"><strong>低發泡發泡倍率</strong>：各類藥劑皆須 <strong>≥ 5 倍</strong>（容器容積 ÷ 泡沫淨重）。</div>
+                                            <div className="bg-white p-2 rounded border"><strong>25% 還原時間</strong>：蛋白質／水成膜 (AFFF) <strong>≥ 60 秒</strong>；合成界面活性劑 <strong>≥ 30 秒</strong>。</div>
+                                            <div className="bg-white p-2 rounded border"><strong>混合比率 (糖度計/比色計)</strong>：須符合設計濃度（常見認可基準 3%型 2.8~3.9%、6%型 5.5~7.0%）。</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
