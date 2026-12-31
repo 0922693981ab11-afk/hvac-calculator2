@@ -86,38 +86,141 @@
         const STANDARD_NFB_LIST = [15, 20, 30, 40, 50, 60, 75, 100, 125, 150, 175, 200, 225, 250, 300, 350, 400, 500, 600, 800];
 
         const PIPE_SPECS = [
-            { nom: '25A',  inch: '1"',     odCm: 3.40,  idSch40: 27.2,  idSgp: 27.6,  eqElbow: 0.8, eqTee: 1.5, eqGate: 0.2, eqCheck: 2.1, eqFoot: 5.5 },
-            { nom: '32A',  inch: '1-1/4"', odCm: 4.27,  idSch40: 35.5,  idSgp: 35.7,  eqElbow: 1.0, eqTee: 2.0, eqGate: 0.3, eqCheck: 2.7, eqFoot: 7.0 },
-            { nom: '40A',  inch: '1-1/2"', odCm: 4.86,  idSch40: 41.2,  idSgp: 41.6,  eqElbow: 1.2, eqTee: 2.4, eqGate: 0.3, eqCheck: 3.2, eqFoot: 8.5 },
-            { nom: '50A',  inch: '2"',     odCm: 6.05,  idSch40: 52.7,  idSgp: 52.9,  eqElbow: 1.5, eqTee: 3.0, eqGate: 0.4, eqCheck: 4.1, eqFoot: 11.0 },
-            { nom: '65A',  inch: '2-1/2"', odCm: 7.63,  idSch40: 65.9,  idSgp: 67.9,  eqElbow: 1.9, eqTee: 3.8, eqGate: 0.5, eqCheck: 5.1, eqFoot: 13.5 },
-            { nom: '80A',  inch: '3"',     odCm: 8.91,  idSch40: 78.1,  idSgp: 80.7,  eqElbow: 2.3, eqTee: 4.6, eqGate: 0.6, eqCheck: 6.2, eqFoot: 16.0 },
-            { nom: '100A', inch: '4"',     odCm: 11.43, idSch40: 102.3, idSgp: 105.3, eqElbow: 3.1, eqTee: 6.1, eqGate: 0.8, eqCheck: 8.2, eqFoot: 21.0 },
-            { nom: '125A', inch: '5"',     odCm: 13.98, idSch40: 126.6, idSgp: 130.8, eqElbow: 3.8, eqTee: 7.6, eqGate: 1.0, eqCheck: 10.2, eqFoot: 26.0 },
-            { nom: '150A', inch: '6"',     odCm: 16.52, idSch40: 151.0, idSgp: 155.2, eqElbow: 4.6, eqTee: 9.1, eqGate: 1.2, eqCheck: 12.2, eqFoot: 31.0 },
-            { nom: '200A', inch: '8"',     odCm: 21.63, idSch40: 199.9, idSgp: 204.7, eqElbow: 6.1, eqTee: 12.2, eqGate: 1.5, eqCheck: 16.0, eqFoot: 41.0 },
-            { nom: '250A', inch: '10"',    odCm: 26.74, idSch40: 248.8, idSgp: 254.2, eqElbow: 7.6, eqTee: 15.2, eqGate: 1.9, eqCheck: 20.0, eqFoot: 50.0 },
+            { nom: '25A',  inch: '1"',     nomCm: 2.5,  odCm: 3.40,  idSch40: 27.2,  idSgp: 27.6,  eqElbow: 0.8, eqTee: 1.5, eqGate: 0.2, eqCheck: 2.1, eqFoot: 5.5 },
+            { nom: '32A',  inch: '1-1/4"', nomCm: 3.2,  odCm: 4.27,  idSch40: 35.5,  idSgp: 35.7,  eqElbow: 1.0, eqTee: 2.0, eqGate: 0.3, eqCheck: 2.7, eqFoot: 7.0 },
+            { nom: '40A',  inch: '1-1/2"', nomCm: 4.0,  odCm: 4.86,  idSch40: 41.2,  idSgp: 41.6,  eqElbow: 1.2, eqTee: 2.4, eqGate: 0.3, eqCheck: 3.2, eqFoot: 8.5 },
+            { nom: '50A',  inch: '2"',     nomCm: 5.0,  odCm: 6.05,  idSch40: 52.7,  idSgp: 52.9,  eqElbow: 1.5, eqTee: 3.0, eqGate: 0.4, eqCheck: 4.1, eqFoot: 11.0 },
+            { nom: '65A',  inch: '2-1/2"', nomCm: 6.5,  odCm: 7.63,  idSch40: 65.9,  idSgp: 67.9,  eqElbow: 1.9, eqTee: 3.8, eqGate: 0.5, eqCheck: 5.1, eqFoot: 13.5 },
+            { nom: '80A',  inch: '3"',     nomCm: 8.0,  odCm: 8.91,  idSch40: 78.1,  idSgp: 80.7,  eqElbow: 2.3, eqTee: 4.6, eqGate: 0.6, eqCheck: 6.2, eqFoot: 16.0 },
+            { nom: '100A', inch: '4"',     nomCm: 10.0, odCm: 11.43, idSch40: 102.3, idSgp: 105.3, eqElbow: 3.1, eqTee: 6.1, eqGate: 0.8, eqCheck: 8.2, eqFoot: 21.0 },
+            { nom: '125A', inch: '5"',     nomCm: 12.5, odCm: 13.98, idSch40: 126.6, idSgp: 130.8, eqElbow: 3.8, eqTee: 7.6, eqGate: 1.0, eqCheck: 10.2, eqFoot: 26.0 },
+            { nom: '150A', inch: '6"',     nomCm: 15.0, odCm: 16.52, idSch40: 151.0, idSgp: 155.2, eqElbow: 4.6, eqTee: 9.1, eqGate: 1.2, eqCheck: 12.2, eqFoot: 31.0 },
+            { nom: '200A', inch: '8"',     nomCm: 20.0, odCm: 21.63, idSch40: 199.9, idSgp: 204.7, eqElbow: 6.1, eqTee: 12.2, eqGate: 1.5, eqCheck: 16.0, eqFoot: 41.0 },
+            { nom: '250A', inch: '10"',    nomCm: 25.0, odCm: 26.74, idSch40: 248.8, idSgp: 254.2, eqElbow: 7.6, eqTee: 15.2, eqGate: 1.9, eqCheck: 20.0, eqFoot: 50.0 },
         ];
 
-        // 常見市售立式不鏽鋼水塔尺寸快選 (單位: cm)
+        // 常見市售白鐵圓柱水塔快選 (含實務案例)
         const ROOF_TANK_PRESETS = [
-            { label: '1T (Ø103×146)',   dCm: 103, hCm: 146 },
-            { label: '1.5T (Ø114×172)', dCm: 114, hCm: 172 },
-            { label: '2T (Ø123×180)',   dCm: 123, hCm: 180 },
-            { label: '2.5T (Ø140×185)', dCm: 140, hCm: 185 },
-            { label: '3T (Ø145×205)',   dCm: 145, hCm: 205 },
-            { label: '5T (Ø172×235)',   dCm: 172, hCm: 235 },
+            { label: '1T (Ø97×120×2顆)',  patch: { roofShape: 'cylinder', roofDCm: 97,  roofHCm: 120, roofCount: 2, roofTopMode: 'zero',  roofOutletType: 'side', roofOutletPipe: '100A', roofPipeRefMode: 'id',  roofRoundUpInt: false, roofPiMode: 'math', roofCalcSteps: 2 } },
+            { label: '1T (Ø100×129)',     patch: { roofShape: 'cylinder', roofDCm: 100, roofHCm: 129, roofCount: 1, roofTopMode: '20cm',  roofOutletType: 'side', roofOutletPipe: '80A',  roofPipeRefMode: 'nom', roofRoundUpInt: false, roofPiMode: 'math', roofCalcSteps: 3 } },
+            { label: '1.5T (Ø114×172)',   patch: { roofShape: 'cylinder', roofDCm: 114, roofHCm: 172, roofCount: 1, roofTopMode: '20pct', roofOutletType: 'side', roofOutletPipe: '65A',  roofPipeRefMode: 'od',  roofRoundUpInt: false, roofPiMode: '3.14', roofCalcSteps: 2 } },
+            { label: '2T (Ø118×200 / 8")',patch: { roofShape: 'cylinder', roofDCm: 118, roofHCm: 200, roofCount: 1, roofTopMode: '20cm',  roofOutletType: 'side', roofOutletPipe: '200A', roofPipeRefMode: 'nom', roofRoundUpInt: false, roofPiMode: 'math', roofCalcSteps: 3 } },
+            { label: '2T (Ø123×180)',     patch: { roofShape: 'cylinder', roofDCm: 123, roofHCm: 180, roofCount: 1, roofTopMode: '20pct', roofOutletType: 'side', roofOutletPipe: '65A',  roofPipeRefMode: 'od',  roofRoundUpInt: false, roofPiMode: '3.14', roofCalcSteps: 2 } },
+            { label: '3T (Ø145×205)',     patch: { roofShape: 'cylinder', roofDCm: 145, roofHCm: 205, roofCount: 1, roofTopMode: '20pct', roofOutletType: 'side', roofOutletPipe: '80A',  roofPipeRefMode: 'od',  roofRoundUpInt: false, roofPiMode: '3.14', roofCalcSteps: 2 } },
+            { label: '5T (Ø172×235)',     patch: { roofShape: 'cylinder', roofDCm: 172, roofHCm: 235, roofCount: 1, roofTopMode: '20pct', roofOutletType: 'side', roofOutletPipe: '100A', roofPipeRefMode: 'od',  roofRoundUpInt: false, roofPiMode: '3.14', roofCalcSteps: 2 } },
         ];
 
-        // 屋頂水箱應設容量標準項目 (各設備取大值)
+        // 常見 RC 矩形水箱快選 (屋頂底出式 / 中繼側出式)
+        const RC_TANK_PRESETS = [
+            { label: 'RC 屋頂水箱 (160×130×140 底出式)', patch: { roofShape: 'rect', roofLCm: 160, roofWCm: 130, roofHCm: 140, roofCount: 1, roofTopMode: '20cm', roofOutletType: 'bottom', roofOutletPipe: '150A', roofPipeRefMode: 'id', roofRoundUpInt: true, roofReqRule: 'max_plus_sp', roofReqItems: { hydrant1: true, sprinkler: true, standpipe: true }, roofCadDark: false } },
+            { label: 'RC 中繼水箱 (530×160×165 側出式)', patch: { roofShape: 'rect', roofLCm: 530, roofWCm: 160, roofHCm: 165, roofCount: 1, roofTopMode: '20cm', roofOutletType: 'side',   roofOutletPipe: '150A', roofPipeRefMode: 'id', roofRoundUpInt: true, roofReqRule: 'relay_sum',   roofRelayItems: { hydrant: true, sprinkler: true, standpipe: true, foam: false }, roofCadDark: false } },
+            { label: 'RC 一般屋頂 (200×150×150 側出式)', patch: { roofShape: 'rect', roofLCm: 200, roofWCm: 150, roofHCm: 150, roofCount: 1, roofTopMode: '20cm', roofOutletType: 'side',   roofOutletPipe: '100A', roofPipeRefMode: 'id', roofRoundUpInt: true, roofReqRule: 'max_only',    roofReqItems: { hydrant1: true, sprinkler: true }, roofCadDark: false } },
+        ];
+
+        // 屋頂水箱應設容量標準項目
         const ROOF_REQ_OPTIONS = [
-            { key: 'hydrant1',  label: '室內栓',     sub: '第一種', tons: 0.5 },
-            { key: 'hydrant2',  label: '室內栓二種', sub: '第二種', tons: 0.3 },
-            { key: 'sprinkler', label: '撒水',       sub: '自動撒水', tons: 1.0 },
-            { key: 'waterMist', label: '水霧',       sub: '水霧滅火', tons: 1.0 },
-            { key: 'foam',      label: '泡沫',       sub: '泡沫滅火', tons: 1.0 },
-            { key: 'standpipe', label: '連結送水管', sub: '屋頂充水', tons: 0.5 },
-            { key: 'relay',     label: '中繼水箱',   sub: '高層中繼', tons: 2.5 },
+            { key: 'hydrant1',  label: '室內栓',     tons: 0.5, isStandpipe: false },
+            { key: 'hydrant2',  label: '室內栓二種', tons: 0.3, isStandpipe: false },
+            { key: 'sprinkler', label: '撒水',       tons: 1.0, isStandpipe: false },
+            { key: 'waterMist', label: '水霧',       tons: 1.0, isStandpipe: false },
+            { key: 'foam',      label: '泡沫',       tons: 1.0, isStandpipe: false },
+            { key: 'standpipe', label: '連結水箱',   tons: 0.5, isStandpipe: true  },
+        ];
+
+        // 中繼水箱逐系統合計項目 (高層建築每系統各 2.5T)
+        const RELAY_REQ_OPTIONS = [
+            { key: 'hydrant',   label: '消防', tons: 2.5 },
+            { key: 'sprinkler', label: '撒水', tons: 2.5 },
+            { key: 'standpipe', label: '連結', tons: 2.5 },
+            { key: 'foam',      label: '泡沫', tons: 2.5 },
+        ];
+
+        // 地下(筏基)水池實務案例快選 (對應實際圖審藍圖)
+        const UG_RAFT_PRESETS = [
+            {
+                label: '住宅 19格筏基 (5支150A管 / 233T)',
+                patch: {
+                    ugMode: 'raft', ugDepthCm: 185, ugTopCm: 20, ugSuctionPipe: '150A', ugVortexCm: 25, ugVortexAuto: true, ugFootValveCm: 30,
+                    ugConnType: 'pipe', ugConnCount: 5, ugConnDiaMm: 150, ugConnWidthCm: 60, ugConnHeightCm: 60,
+                    ugTotalFlowLpm: 6000, ugDeltaHAuto: true, ugDeltaHCustomM: 0.12, ugReqModeOverride: false,
+                    ugRaftCells: [
+                        { id: 1, name: '①', area: 38.27, step: 0, customDepthCm: '' },
+                        { id: 2, name: '②', area: 14.68, step: 1, customDepthCm: '' },
+                        { id: 3, name: '③', area: 14.62, step: 2, customDepthCm: '' },
+                        { id: 4, name: '③a', area: 16.36, step: 2, customDepthCm: '' },
+                        { id: 5, name: '④', area: 22.85, step: 3, customDepthCm: '' },
+                        { id: 6, name: '④a', area: 15.48, step: 3, customDepthCm: '' },
+                        { id: 7, name: '④b', area: 19.51, step: 3, customDepthCm: '' },
+                        { id: 8, name: '⑤', area: 22.86, step: 4, customDepthCm: '' },
+                        { id: 9, name: '⑤a', area: 26.33, step: 4, customDepthCm: '' },
+                        { id: 10, name: '⑤b', area: 15.48, step: 4, customDepthCm: '' },
+                        { id: 11, name: '⑤c', area: 18.95, step: 4, customDepthCm: '' },
+                        { id: 12, name: '⑥', area: 16.34, step: 5, customDepthCm: '' },
+                        { id: 13, name: '⑥a', area: 25.48, step: 5, customDepthCm: '' },
+                        { id: 14, name: '⑥b', area: 12.41, step: 5, customDepthCm: '' },
+                        { id: 15, name: '⑦', area: 16.51, step: 6, customDepthCm: '' },
+                        { id: 16, name: '⑦a', area: 18.39, step: 6, customDepthCm: '' },
+                        { id: 17, name: '⑧', area: 26.39, step: 7, customDepthCm: '' },
+                        { id: 18, name: '⑧a', area: 18.39, step: 7, customDepthCm: '' },
+                        { id: 19, name: '⑨', area: 30.04, step: 8, customDepthCm: '' },
+                    ]
+                }
+            },
+            {
+                label: '物流 11格筏基 (60×60開孔 / 325T)',
+                patch: {
+                    ugMode: 'raft', ugDepthCm: 205, ugTopCm: 20, ugSuctionPipe: '200A', ugVortexCm: 33, ugVortexAuto: true, ugFootValveCm: 30,
+                    ugConnType: 'rect', ugConnCount: 1, ugConnWidthCm: 60, ugConnHeightCm: 60,
+                    ugTotalFlowLpm: 8180, ugDeltaHAuto: false, ugDeltaHCustomM: 0.01,
+                    ugRaftCells: [
+                        { id: 1, name: '①', area: 24.75, step: 0, customDepthCm: '' },
+                        { id: 2, name: '②', area: 23.22, step: 1, customDepthCm: '' },
+                        { id: 3, name: '③', area: 25.69, step: 2, customDepthCm: '' },
+                        { id: 4, name: '③-2', area: 25.69, step: 2, customDepthCm: '' },
+                        { id: 5, name: '④', area: 26.01, step: 3, customDepthCm: '' },
+                        { id: 6, name: '④-2', area: 25.69, step: 3, customDepthCm: '' },
+                        { id: 7, name: '④-3', area: 23.35, step: 3, customDepthCm: '' },
+                        { id: 8, name: '④-4', area: 26.01, step: 3, customDepthCm: '' },
+                        { id: 9, name: '⑤', area: 26.01, step: 4, customDepthCm: '' },
+                        { id: 10, name: '⑤-2', area: 24.94, step: 4, customDepthCm: '' },
+                        { id: 11, name: '⑤-3', area: 20.61, step: 4, customDepthCm: '' },
+                    ]
+                }
+            },
+            {
+                label: '廠房 4格筏基 (60×60開孔 / 35.9T)',
+                patch: {
+                    ugMode: 'raft', ugDepthCm: 130, ugTopCm: 20, ugSuctionPipe: '100A', ugVortexCm: 18, ugVortexAuto: true, ugFootValveCm: 30,
+                    ugConnType: 'rect', ugConnCount: 1, ugConnWidthCm: 60, ugConnHeightCm: 60,
+                    ugTotalFlowLpm: 1150, ugDeltaHAuto: true, ugDeltaHCustomM: 0.01,
+                    ugRaftCells: [
+                        { id: 1, name: '①', area: 15.80, step: 0, customDepthCm: '' },
+                        { id: 2, name: '②', area: 14.05, step: 1, customDepthCm: '' },
+                        { id: 3, name: '③', area: 14.76, step: 2, customDepthCm: '' },
+                        { id: 4, name: '④', area: 14.76, step: 3, customDepthCm: '' },
+                    ]
+                }
+            },
+            {
+                label: '科技廠 3格含深坑 (60×90開孔 / 558T)',
+                patch: {
+                    ugMode: 'raft', ugDepthCm: 397, ugTopCm: 30, ugSuctionPipe: '250A', ugVortexCm: 42, ugVortexAuto: true, ugFootValveCm: 30,
+                    ugConnType: 'rect', ugConnCount: 1, ugConnWidthCm: 60, ugConnHeightCm: 90,
+                    ugTotalFlowLpm: 13420, ugDeltaHAuto: true, ugDeltaHCustomM: 0.02,
+                    ugRaftCells: [
+                        { id: 1, name: '水池A (集水坑)', area: 64.3, step: 0, customDepthCm: '' },
+                        { id: 2, name: '水池B', area: 64.4, step: 1, customDepthCm: 320 },
+                        { id: 3, name: '水池C', area: 64.0, step: 2, customDepthCm: 320 },
+                    ]
+                }
+            },
+            {
+                label: '大型單槽水池 (10.4×8.85×9m / 745.5T)',
+                patch: {
+                    ugMode: 'single', ugCount: 1, ugL: 10.4, ugW: 8.85, ugH: 9.0,
+                    ugTopDead: 0.2, ugBotDead: 0.2, ugUseVortexSingle: true, ugSuctionPipe: '300A', ugVortexAuto: false, ugVortexCm: 50, ugHasSump: false, ugDeductVol: 0, ugShared: false
+                }
+            }
         ];
 
         // 減壓孔板孔徑迭代計算 (ISO 5167 / 柏努利含 β = d/D 修正)
@@ -175,33 +278,64 @@
                 defaultFloorHeight: 3.4,
                 customHeights: { '1F': 5.0, '2F': 3.8 },
                 sortTopDown: true,
-                // 屋頂水塔 (台灣消防圖審 CAD 標準：上方20% + 有效高 + 1.65D + D + 底部15cm)
-                roofShape: 'cylinder',
+                // 屋頂水塔 / RC 水箱 / 中繼水箱 (支援白鐵側出、RC 底出/側出、3種管徑基準、3種法規合併規則)
+                roofShape: 'cylinder',        // 'cylinder' (白鐵) | 'rect' (RC矩形)
                 roofCount: 1,
-                roofLCm: 150, roofWCm: 120, roofDCm: 123, roofHCm: 180,
-                roofAutoTop20: true,     // true: H - (H × 0.8) = 20% H
-                roofTopCustomCm: 36,
-                roofOutletPipe: '65A',   // 對應鋼管外徑
-                roofPipeODCm: 7.7,       // 圖面顯示管徑 D (cm)
-                roofVortexMult: 1.65,    // 1.65D 防渦流係數
+                roofLCm: 160, roofWCm: 130, roofDCm: 123, roofHCm: 180,
+                roofTopMode: '20pct',         // '20cm' | '20pct' | 'zero' | 'custom'
+                roofTopCustomCm: 20,
+                roofOutletType: 'side',       // 'side' (側壁水平出水，扣1D) | 'bottom' (池底垂直立管出水，免扣1D)
+                roofOutletPipe: '65A',
+                roofPipeRefMode: 'od',        // 'od' (外徑) | 'id' (Sch40內徑) | 'nom' (標稱) | 'custom'
+                roofPipeCustomCm: 7.7,
+                roofVortexMult: 1.65,
                 roofVortexAuto: true,
                 roofVortexCustomCm: 12.6,
-                roofBottomMinCm: 15,     // 底部死水 15cm 以上
+                roofRoundUpInt: false,        // D 與 1.65D 無條件進位至整數 cm (RC審圖常用)
+                roofBottomMinCm: 15,
                 roofDeductVol: 0,
                 roofShared: false, roofDomHCm: 50,
-                roofPiMode: '3.14',      // '3.14' (圖審慣例) | 'math' (Math.PI)
-                roofCadDark: true,       // CAD 黑底模式 / 白底模式
-                roofReqItems: { hydrant1: true, hydrant2: false, sprinkler: true, waterMist: true, foam: false, standpipe: false, relay: false },
-                // 地下蓄水池
+                roofPiMode: '3.14',           // '3.14' | 'math' (3.1416)
+                roofCalcSteps: 2,             // 2 (高度+容量) | 3 (高度+有效面積+容量)
+                roofCadDark: true,
+                roofReqRule: 'max_only',      // 'max_only' | 'max_plus_sp' (滅火取大+連結外加) | 'relay_sum' (中繼各2.5T合計)
+                roofReqItems: { hydrant1: true, hydrant2: false, sprinkler: true, waterMist: true, foam: false, standpipe: false },
+                roofRelayItems: { hydrant: true, sprinkler: true, standpipe: true, foam: false },
+                // 地下(筏基)蓄水池 (支援「單槽矩形」與「多格筏基連通水位差」雙模式)
+                ugMode: 'raft',          // 'single' | 'raft'
                 ugCount: 1, ugL: 5.0, ugW: 3.5, ugH: 3.0,
-                ugTopDead: 0.5, ugBotDead: 0.4, ugHasSump: false, ugDeductVol: 0,
+                ugTopDead: 0.2, ugBotDead: 0.3, ugUseVortexSingle: true, ugHasSump: false, ugDeductVol: 0,
                 ugShared: false, ugDomH: 0.8,
                 ugCheck45m: false, ugCoverDepth: 0.5, ugMechSuction: false,
-                // 法定需求檢核
-                reqMode: 'pump', reqDurationMin: 20,
-                useHydrant: true, hydrantType: '1', hydrantCount: 2,
+                // 筏基多格連通參數
+                ugDepthCm: 185,          // 主槽池深 (cm)
+                ugTopCm: 20,             // 上方無效 (cm)
+                ugSuctionPipe: '150A',   // 主吸水管口徑 (用於 1.65D 防渦流)
+                ugVortexAuto: true,
+                ugVortexCm: 25,
+                ugFootValveCm: 30,       // 底閥高度 (含底閥座，預設 30cm)
+                ugConnType: 'rect',      // 'pipe' (連通圓管) | 'rect' (矩形連通開孔)
+                ugConnCount: 1,          // 連通管支數 / 開孔數
+                ugConnDiaMm: 150,        // 連通圓管直徑 (mm)
+                ugConnWidthCm: 60,       // 連通開孔寬 (cm)
+                ugConnHeightCm: 60,      // 連通開孔高 (cm)
+                ugTotalFlowLpm: 1150,    // 同時運轉總流量 Q (L/min)
+                ugDeltaHAuto: true,      // 自動進位 0.01m (保底 0.01m)
+                ugDeltaHCustomM: 0.01,
+                ugRaftCells: [
+                    { id: 1, name: '①', area: 15.80, step: 0, customDepthCm: '' },
+                    { id: 2, name: '②', area: 14.05, step: 1, customDepthCm: '' },
+                    { id: 3, name: '③', area: 14.76, step: 2, customDepthCm: '' },
+                    { id: 4, name: '④', area: 14.76, step: 3, customDepthCm: '' },
+                ],
+                // 法定需求檢核 (支援全案多系統水源總表)
+                reqMode: 'equipment', reqDurationMin: 20,
+                useHydrant: true, hydrantType: '1', hydrantFlowCustom: 130, hydrantCount: 2,
+                useOutdoorHydrant: false, outdoorFlow: 400, outdoorCount: 2, outdoorMin: 30,
                 useSprinkler: false, sprinklerFlow: 80, sprinklerCount: 10,
                 useFoamInReq: false,
+                useDedicatedInReq: false,
+                otherWaterT: 0,
                 dedicatedType: 'general', buildingArea: 10000,
                 // 配管摩擦損失
                 pipeStandard: 'sch40', pipeCValue: 120, frictionSystem: 'hydrant1',
@@ -416,16 +550,133 @@
             );
         };
 
-        // 4.2b 屋頂水塔 CAD 圖審剖面詳圖組件 (還原 AutoCAD 標註風格)
+        // 4.2b 屋頂水塔 / RC水箱 CAD 圖審詳圖組件 (支援白鐵圓柱 & RC平面+側出/底出剖面)
         const RoofTankCadDiagram = ({ calc, shape, count, dark }) => {
             const bg = dark ? '#18222b' : '#ffffff';
-            const fg = dark ? '#f1f5f9' : '#1e293b';
-            const dimCol = dark ? '#cbd5e1' : '#475569';
+            const fg = dark ? '#f1f5f9' : '#0f172a';
+            const dimCol = dark ? '#cbd5e1' : '#334155';
             const accent = dark ? '#e879f9' : '#0284c7';
             const effTextCol = dark ? '#67e8f9' : '#0369a1';
             const okCol = calc.isOk ? (dark ? '#4ade80' : '#15803d') : (dark ? '#f87171' : '#dc2626');
+            const isBottomOutlet = calc.outletType === 'bottom';
 
-            const W = 445, H = 270;
+            // ===== 模式 A: RC 矩形水箱 (左側平面示意圖 + 右側有效水源剖面示意圖，還原實務審查圖) =====
+            if (shape === 'rect') {
+                const W = 490, H = 265;
+                // 平面圖框 (左)
+                const px = 22, py0 = 66, pw = 92, ph = Math.min(115, Math.max(58, (calc.wCm / Math.max(1, calc.lCm)) * 92));
+                const pyCenter = 128 - ph / 2;
+
+                // 剖面圖框 (中)
+                const sx = 165, sw = 126, sTop = 44, sBot = 202;
+                const sH = sBot - sTop;
+                const toPx = (cm) => (cm / Math.max(1, calc.hCm)) * sH;
+                const hTop = calc.topCm > 0 ? Math.max(18, toPx(calc.topCm)) : 0;
+                const hBot = Math.max(18, toPx(calc.botCm));
+                const hPipe = isBottomOutlet ? 0 : Math.max(13, toPx(calc.dCm));
+                const hVortex = Math.max(20, toPx(calc.vortexCm));
+
+                const yPipeBot = sBot - hBot;
+                const yPipeTop = yPipeBot - hPipe;
+                const yVortexTop = yPipeTop - hVortex;
+                const yWater = calc.topCm > 0 ? Math.min(yVortexTop - 26, sTop + hTop) : sTop;
+                const dimX = sx + sw + 22;
+
+                return (
+                    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none rounded-lg" style={{ background: bg }}>
+                        {/* --- 左側：RC 水箱平面示意圖 --- */}
+                        <rect x={px} y={pyCenter} width={pw} height={ph} fill="none" stroke={fg} strokeWidth="2.4" />
+                        <rect x={px + 5} y={pyCenter + 5} width={pw - 10} height={ph - 10} fill="none" stroke={dimCol} strokeWidth="1" />
+                        {/* 寬/長標註 */}
+                        <text x={px + pw / 2} y={pyCenter - 6} textAnchor="middle" fontSize="10.5" fontFamily="monospace" fill={fg}>{calc.lCm}</text>
+                        <text x={px - 7} y={pyCenter + ph / 2 + 3} textAnchor="middle" fontSize="10.5" fontFamily="monospace" fill={fg} transform={`rotate(-90 ${px - 7} ${pyCenter + ph / 2 + 3})`}>{calc.wCm}</text>
+                        <text x={px + pw / 2} y={pyCenter + ph / 2 + 3} textAnchor="middle" fontSize="10" fontWeight="700" fill={effTextCol}>
+                            {calc.reqRule === 'relay_sum' ? '消防中繼水箱' : '屋頂消防水箱'}
+                        </text>
+                        <text x={px + pw / 2} y={pyCenter + ph + 16} textAnchor="middle" fontSize="10" fontFamily="monospace" fill={dimCol}>H: {calc.hM.toFixed(2)}m</text>
+                        <text x={px + pw / 2} y={248} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={fg}>水箱平面示意圖</text>
+
+                        {/* --- 中右側：RC 有效水源剖面示意圖 --- */}
+                        <rect x={sx} y={sTop} width={sw} height={sH} fill="none" stroke={fg} strokeWidth="2" />
+                        {/* 滿水位線與水波 */}
+                        <line x1={sx + 1} y1={yWater} x2={sx + sw - 1} y2={yWater} stroke={accent} strokeWidth="1.5" />
+                        <line x1={sx + sw - 46} y1={yWater + 7} x2={sx + sw - 12} y2={yWater + 7} stroke={accent} strokeWidth="1" />
+                        <line x1={sx + sw - 38} y1={yWater + 13} x2={sx + sw - 20} y2={yWater + 13} stroke={accent} strokeWidth="1" />
+
+                        {/* 桶內有效容量與高度大字 */}
+                        <text x={sx + sw / 2} y={(yWater + yVortexTop) / 2 + 2} textAnchor="middle" fontSize="13.5" fontWeight="700" fontFamily="monospace" fill={okCol}>
+                            {calc.fireEffVol.toFixed(2)}m³
+                        </text>
+                        <text x={sx + sw / 2} y={(yWater + yVortexTop) / 2 + 16} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill={effTextCol}>
+                            有效水深 {calc.fireEffCm.toFixed(0)}cm
+                        </text>
+
+                        {/* 出水管繪製：底出式 (立管由底部向上延伸 15cm) vs 側出式 (側壁水平穿出) */}
+                        {isBottomOutlet ? (
+                            <g stroke={accent} strokeWidth="1.6" fill="none">
+                                {/* 垂直立管從池底穿出向上至 yPipeBot */}
+                                <line x1={sx + sw * 0.62} y1={yPipeBot} x2={sx + sw * 0.62} y2={sBot + 16} />
+                                <line x1={sx + sw * 0.62 + 12} y1={yPipeBot} x2={sx + sw * 0.62 + 12} y2={sBot + 24} />
+                                <line x1={sx + sw * 0.62 - 3} y1={yPipeBot} x2={sx + sw * 0.62 + 15} y2={yPipeBot} strokeWidth="2" />
+                                {/* 轉水平消防管 */}
+                                <line x1={sx + sw * 0.62} y1={sBot + 16} x2={sx - 28} y2={sBot + 16} />
+                                <line x1={sx + sw * 0.62 + 12} y1={sBot + 24} x2={sx - 28} y2={sBot + 24} />
+                                <text x={sx - 26} y={sBot + 12} fontSize="9.5" fill={accent} fontWeight="700">消防管 {calc.outletPipeNom}</text>
+                            </g>
+                        ) : (
+                            <g stroke={accent} strokeWidth="1.6" fill="none">
+                                {/* 左側壁水平穿出消防管 */}
+                                <line x1={sx - 28} y1={yPipeTop} x2={sx + 10} y2={yPipeTop} />
+                                <line x1={sx - 28} y1={yPipeBot} x2={sx + 10} y2={yPipeBot} />
+                                <line x1={sx + 10} y1={yPipeTop - 2} x2={sx + 10} y2={yPipeBot + 2} strokeWidth="2" />
+                                <text x={sx - 28} y={yPipeTop - 5} fontSize="9.5" fill={accent} fontWeight="700">消防管 {calc.outletPipeNom}</text>
+                            </g>
+                        )}
+
+                        {/* 左側總淨高標尺 */}
+                        <line x1={sx - 12} y1={sTop} x2={sx - 12} y2={sBot} stroke={dimCol} strokeWidth="1" />
+                        <line x1={sx - 16} y1={sTop} x2={sx - 2} y2={sTop} stroke={dimCol} strokeWidth="0.9" />
+                        <line x1={sx - 16} y1={sBot} x2={sx - 2} y2={sBot} stroke={dimCol} strokeWidth="0.9" />
+                        <text x={sx - 17} y={(sTop + sBot) / 2} textAnchor="middle" fontSize="10" fontFamily="monospace" fill={fg} transform={`rotate(-90 ${sx - 17} ${(sTop + sBot) / 2})`}>{calc.hCm}cm</text>
+
+                        {/* 右側分段尺寸界線與文字 */}
+                        <line x1={dimX} y1={sTop - 3} x2={dimX} y2={sBot + 3} stroke={dimCol} strokeWidth="1" />
+                        {(isBottomOutlet ? [sTop, yWater, yVortexTop, yPipeBot, sBot] : [sTop, yWater, yVortexTop, yPipeTop, yPipeBot, sBot]).map((yy, i) => (
+                            <g key={i}>
+                                <line x1={sx + sw + 2} y1={yy} x2={dimX + 5} y2={yy} stroke={dimCol} strokeWidth="0.8" />
+                                <line x1={dimX - 3} y1={yy + 3} x2={dimX + 3} y2={yy - 3} stroke={dimCol} strokeWidth="1" />
+                            </g>
+                        ))}
+
+                        {calc.topCm > 0 && (
+                            <text x={dimX + 9} y={(sTop + yWater) / 2 + 3.5} fontSize="10" fontFamily="monospace" fill={fg}>
+                                上方無效 {calc.topCm}cm
+                            </text>
+                        )}
+                        <text x={dimX + 9} y={(yWater + yVortexTop) / 2 + 3.5} fontSize="10.5" fontWeight="700" fontFamily="monospace" fill={effTextCol}>
+                            有效水量 {calc.fireEffCm.toFixed(1)}cm
+                        </text>
+                        <text x={dimX + 9} y={(yVortexTop + yPipeTop) / 2 + 3.5} fontSize="10" fontFamily="monospace" fill={fg}>
+                            {calc.vortexMult}D={calc.vortexRawCm.toFixed(1)}{calc.roundUpInt ? `≈${calc.vortexCm}cm` : 'cm'}
+                        </text>
+                        {!isBottomOutlet && (
+                            <text x={dimX + 9} y={(yPipeTop + yPipeBot) / 2 + 3.5} fontSize="10" fontFamily="monospace" fill={accent}>
+                                D={calc.dRawCm.toFixed(1)}{calc.roundUpInt ? `≈${calc.dCm}cm` : 'cm'}
+                            </text>
+                        )}
+                        <text x={dimX + 9} y={(yPipeBot + sBot) / 2 + 3.5} fontSize="10" fontFamily="monospace" fill={fg}>
+                            {calc.botCm}cm以上{isBottomOutlet ? ' (底出免扣1D)' : ''}
+                        </text>
+
+                        <text x={sx + sw / 2 + 30} y={248} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={fg}>
+                            {isBottomOutlet ? 'RC水箱有效水源剖面 (底出立管式)' : 'RC水箱有效水源剖面 (側壁水平式)'}
+                        </text>
+                    </svg>
+                );
+            }
+
+            // ===== 模式 B: 白鐵圓柱水塔 (AutoCAD 剖面標註詳圖) =====
+            const W = 455, H = 270;
             const tx = 62, tw = 114;
             const topY = 48, botY = 228;
             const totalPx = botY - topY;
@@ -433,108 +684,210 @@
             const py = (cm) => (cm / safeH) * totalPx;
 
             const y0 = topY;
-            const hTop = Math.max(24, py(calc.topCm));
+            const hTop = calc.topCm > 0 ? Math.max(22, py(calc.topCm)) : 0;
             const hBot = Math.max(20, py(calc.botCm));
-            const hPipe = Math.max(11, py(calc.dCm));
+            const hPipe = isBottomOutlet ? 0 : Math.max(11, py(calc.dCm));
             const hVortex = Math.max(22, py(calc.vortexCm));
             const yBotLine = botY;
             const yPipeBot = yBotLine - hBot;
             const yPipeTop = yPipeBot - hPipe;
             const yVortexTop = yPipeTop - hVortex;
-            const yWater = Math.min(yVortexTop - 26, y0 + hTop);
+            const yWater = calc.topCm > 0 ? Math.min(yVortexTop - 26, y0 + hTop) : y0 + 20;
             const yDomSplit = calc.domCm > 0 ? Math.min(yVortexTop - 10, yWater + Math.max(16, py(calc.domCm))) : yWater;
             const dimX = tx + tw + 34;
 
             return (
                 <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none rounded-lg" style={{ background: bg }}>
-                    {/* 頂部寬度標註 */}
-                    <line x1={tx} y1={16} x2={tx} y2={shape === 'cylinder' ? topY + 20 : topY} stroke={dimCol} strokeWidth="0.9" />
-                    <line x1={tx + tw} y1={16} x2={tx + tw} y2={shape === 'cylinder' ? topY + 20 : topY} stroke={dimCol} strokeWidth="0.9" />
+                    {/* 頂部直徑標註 */}
+                    <line x1={tx} y1={16} x2={tx} y2={topY + 20} stroke={dimCol} strokeWidth="0.9" />
+                    <line x1={tx + tw} y1={16} x2={tx + tw} y2={topY + 20} stroke={dimCol} strokeWidth="0.9" />
                     <line x1={tx - 4} y1={22} x2={tx + tw + 4} y2={22} stroke={dimCol} strokeWidth="1" />
                     <line x1={tx - 3} y1={25} x2={tx + 3} y2={19} stroke={dimCol} strokeWidth="1" />
                     <line x1={tx + tw - 3} y1={25} x2={tx + tw + 3} y2={19} stroke={dimCol} strokeWidth="1" />
-                    <text x={tx + tw / 2} y={18} textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill={fg}>
-                        {shape === 'cylinder' ? `${calc.dTankCm}` : `${calc.lCm}×${calc.wCm}`}
-                    </text>
+                    <text x={tx + tw / 2} y={18} textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill={fg}>{calc.dTankCm}cm</text>
 
                     {/* 左側總高標註 */}
-                    <line x1={28} y1={topY} x2={tx + (shape === 'cylinder' ? 24 : 0)} y2={topY} stroke={dimCol} strokeWidth="0.9" />
-                    <line x1={28} y1={botY} x2={tx + (shape === 'cylinder' ? 20 : 0)} y2={botY} stroke={dimCol} strokeWidth="0.9" />
-                    <line x1={36} y1={topY - 4} x2={36} y2={botY + 4} stroke={dimCol} strokeWidth="1" />
-                    <line x1={33} y1={topY + 3} x2={39} y2={topY - 3} stroke={dimCol} strokeWidth="1" />
-                    <line x1={33} y1={botY + 3} x2={39} y2={botY - 3} stroke={dimCol} strokeWidth="1" />
+                    <line x1={28} y1={calc.topCm === 0 ? topY + 20 : topY} x2={tx + 24} y2={calc.topCm === 0 ? topY + 20 : topY} stroke={dimCol} strokeWidth="0.9" />
+                    <line x1={28} y1={botY} x2={tx + 20} y2={botY} stroke={dimCol} strokeWidth="0.9" />
+                    <line x1={36} y1={(calc.topCm === 0 ? topY + 20 : topY) - 4} x2={36} y2={botY + 4} stroke={dimCol} strokeWidth="1" />
                     <text x={30} y={(topY + botY) / 2} textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill={fg} transform={`rotate(-90 30 ${(topY + botY) / 2})`}>
                         {calc.hCm}
                     </text>
 
-                    {/* 水塔本體 */}
-                    {shape === 'cylinder' ? (
-                        <g stroke={fg} strokeWidth="1.6" fill="none">
-                            <path d={`M ${tx + 26} ${topY} L ${tx + 26} ${topY - 6} Q ${tx + tw / 2} ${topY - 12} ${tx + tw - 26} ${topY - 6} L ${tx + tw - 26} ${topY}`} />
-                            <polygon points={`${tx + 22},${topY} ${tx + tw - 22},${topY} ${tx + tw},${topY + 20} ${tx},${topY + 20}`} />
-                            <rect x={tx} y={topY + 20} width={tw} height={botY - topY - 38} />
-                            <polygon points={`${tx},${botY - 18} ${tx + tw},${botY - 18} ${tx + tw - 18},${botY} ${tx + 18},${botY}`} />
-                            <line x1={tx + 10} y1={botY + 2} x2={tx + tw - 10} y2={botY + 2} strokeWidth="1.2" />
-                            <line x1={tx + 20} y1={botY} x2={tx - 6} y2={botY + 24} strokeWidth="1.4" />
-                            <line x1={tx + tw - 20} y1={botY} x2={tx + tw + 6} y2={botY + 24} strokeWidth="1.4" />
-                            <line x1={tx + 12} y1={botY + 8} x2={tx + 26} y2={botY + 22} strokeWidth="1" />
-                            <line x1={tx + tw - 12} y1={botY + 8} x2={tx + tw - 26} y2={botY + 22} strokeWidth="1" />
-                        </g>
-                    ) : (
-                        <rect x={tx} y={topY} width={tw} height={botY - topY} stroke={fg} strokeWidth="1.8" fill="none" />
-                    )}
+                    {/* 白鐵水塔本體 */}
+                    <g stroke={fg} strokeWidth="1.6" fill="none">
+                        <path d={`M ${tx + 26} ${topY} L ${tx + 26} ${topY - 6} Q ${tx + tw / 2} ${topY - 12} ${tx + tw - 26} ${topY - 6} L ${tx + tw - 26} ${topY}`} />
+                        <polygon points={`${tx + 22},${topY} ${tx + tw - 22},${topY} ${tx + tw},${topY + 20} ${tx},${topY + 20}`} />
+                        <rect x={tx} y={topY + 20} width={tw} height={botY - topY - 38} />
+                        <polygon points={`${tx},${botY - 18} ${tx + tw},${botY - 18} ${tx + tw - 18},${botY} ${tx + 18},${botY}`} />
+                        <line x1={tx + 10} y1={botY + 2} x2={tx + tw - 10} y2={botY + 2} strokeWidth="1.2" />
+                        <line x1={tx + 20} y1={botY} x2={tx - 6} y2={botY + 24} strokeWidth="1.4" />
+                        <line x1={tx + tw - 20} y1={botY} x2={tx + tw + 6} y2={botY + 24} strokeWidth="1.4" />
+                        <line x1={tx + 12} y1={botY + 8} x2={tx + 26} y2={botY + 22} strokeWidth="1" />
+                        <line x1={tx + tw - 12} y1={botY + 8} x2={tx + tw - 26} y2={botY + 22} strokeWidth="1" />
+                    </g>
 
-                    {/* 滿水位線與水波符號 */}
+                    {/* 滿水位與水波 */}
                     <line x1={tx + 1} y1={yWater} x2={tx + tw - 1} y2={yWater} stroke={accent} strokeWidth="1.5" />
                     <line x1={tx + 24} y1={yWater + 9} x2={tx + tw - 24} y2={yWater + 9} stroke={accent} strokeWidth="1.1" />
                     <line x1={tx + 34} y1={yWater + 17} x2={tx + tw - 34} y2={yWater + 17} stroke={accent} strokeWidth="1.1" />
-                    <line x1={tx + 44} y1={yWater + 25} x2={tx + tw - 44} y2={yWater + 25} stroke={accent} strokeWidth="1.1" />
+                    {calc.domCm > 0 && <line x1={tx + 1} y1={yDomSplit} x2={tx + tw - 1} y2={yDomSplit} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="4 2" />}
 
-                    {calc.domCm > 0 && (
-                        <line x1={tx + 1} y1={yDomSplit} x2={tx + tw - 1} y2={yDomSplit} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="4 2" />
+                    {/* 出水管 (側出或底出) */}
+                    {isBottomOutlet ? (
+                        <g stroke={accent} strokeWidth="1.5" fill="none">
+                            <rect x={tx + tw * 0.6} y={yPipeBot} width={8} height={botY - yPipeBot + 16} />
+                        </g>
+                    ) : (
+                        <g stroke={accent} strokeWidth="1.4" fill="none">
+                            <rect x={tx + tw} y={yPipeTop - 2} width={5} height={hPipe + 4} />
+                            <rect x={tx + tw + 5} y={yPipeTop} width={16} height={hPipe} />
+                        </g>
                     )}
 
-                    {/* 右下出水管 */}
-                    <rect x={tx + tw} y={yPipeTop - 2} width={5} height={hPipe + 4} fill="none" stroke={accent} strokeWidth="1.3" />
-                    <rect x={tx + tw + 5} y={yPipeTop} width={16} height={hPipe} fill="none" stroke={accent} strokeWidth="1.4" />
-
-                    {/* 桶內有效噸數 */}
-                    <text x={tx + tw / 2} y={(yDomSplit + yPipeTop) / 2 + 11} textAnchor="middle" fontSize="16" fontWeight="700" fontFamily="monospace" fill={okCol}>
+                    {/* 桶內有效容量 */}
+                    <text x={tx + tw / 2} y={(yDomSplit + yPipeTop) / 2 + 10} textAnchor="middle" fontSize="15.5" fontWeight="700" fontFamily="monospace" fill={okCol}>
                         {calc.fireEffVol.toFixed(2)}T
                     </text>
-                    {count > 1 && (
-                        <text x={tx + tw / 2} y={(yDomSplit + yPipeTop) / 2 + 25} textAnchor="middle" fontSize="9.5" fill={dimCol}>
-                            ({count}座合計)
-                        </text>
-                    )}
+                    {count > 1 && <text x={tx + tw / 2} y={(yDomSplit + yPipeTop) / 2 + 24} textAnchor="middle" fontSize="9.5" fill={dimCol}>({count}座並聯)</text>}
 
-                    {/* 右側 5 段標註線 */}
-                    <line x1={dimX} y1={y0 - 4} x2={dimX} y2={yBotLine + 4} stroke={dimCol} strokeWidth="1" />
-                    {[y0, yWater, yVortexTop, yPipeTop, yPipeBot, yBotLine].map((yy, i) => (
+                    {/* 右側尺寸標註 */}
+                    <line x1={dimX} y1={(calc.topCm === 0 ? yWater : y0) - 4} x2={dimX} y2={yBotLine + 4} stroke={dimCol} strokeWidth="1" />
+                    {(calc.topCm === 0
+                        ? (isBottomOutlet ? [yWater, yVortexTop, yPipeBot, yBotLine] : [yWater, yVortexTop, yPipeTop, yPipeBot, yBotLine])
+                        : (isBottomOutlet ? [y0, yWater, yVortexTop, yPipeBot, yBotLine] : [y0, yWater, yVortexTop, yPipeTop, yPipeBot, yBotLine])
+                    ).map((yy, i) => (
                         <g key={i}>
-                            <line x1={i === 0 ? tx + tw - 22 : tx + tw + (i === 3 || i === 4 ? 22 : 4)} y1={yy} x2={dimX + 6} y2={yy} stroke={dimCol} strokeWidth="0.8" />
+                            <line x1={tx + tw + 4} y1={yy} x2={dimX + 6} y2={yy} stroke={dimCol} strokeWidth="0.8" />
                             <line x1={dimX - 3} y1={yy + 3} x2={dimX + 3} y2={yy - 3} stroke={dimCol} strokeWidth="1" />
                         </g>
                     ))}
 
-                    <text x={dimX + 10} y={(y0 + yWater) / 2 + 4} fontSize="10.5" fontFamily="monospace" fill={fg}>
-                        {calc.autoTop20
-                            ? `${calc.topCm.toFixed(0)}cm  ${calc.hCm}-(${calc.hCm}×0.8)=${calc.topCm.toFixed(0)}cm`
-                            : `上方無效(${calc.topCm.toFixed(1)}cm)`}
+                    {calc.topCm > 0 && (
+                        <text x={dimX + 10} y={(y0 + yWater) / 2 + 4} fontSize="10" fontFamily="monospace" fill={fg}>
+                            {calc.topMode === '20pct' ? `${calc.topCm}cm (${calc.hCm}×0.2)` : `上方無效(${calc.topCm}cm)`}
+                        </text>
+                    )}
+                    <text x={dimX + 10} y={(yWater + yVortexTop) / 2 + 4} fontSize="10.5" fontWeight="700" fontFamily="monospace" fill={effTextCol}>
+                        有效高度({calc.fireEffCm.toFixed(1)}cm)
                     </text>
-                    <text x={dimX + 10} y={(yWater + yVortexTop) / 2 + 4} fontSize="11" fontWeight="700" fontFamily="monospace" fill={effTextCol}>
-                        有效高度({calc.fireEffCm.toFixed(1)}cm){calc.domCm > 0 ? ` 扣生活${calc.domCm}cm` : ''}
+                    <text x={dimX + 10} y={(yVortexTop + yPipeTop) / 2 + 4} fontSize="10" fontFamily="monospace" fill={fg}>
+                        {calc.vortexMult}D以上({calc.vortexCm}cm)
                     </text>
-                    <text x={dimX + 10} y={(yVortexTop + yPipeTop) / 2 + 4} fontSize="10.5" fontFamily="monospace" fill={fg}>
-                        {calc.vortexMult}D以上({calc.vortexCm.toFixed(1)}cm)
-                    </text>
-                    <text x={dimX + 10} y={(yPipeTop + yPipeBot) / 2 + 4} fontSize="10.5" fontFamily="monospace" fill={accent}>
-                        D({calc.dCm.toFixed(1)}cm)
-                    </text>
-                    <text x={dimX + 10} y={(yPipeBot + yBotLine) / 2 + 4} fontSize="10.5" fontFamily="monospace" fill={fg}>
-                        {calc.botCm.toFixed(0)}cm以上
+                    {!isBottomOutlet && (
+                        <text x={dimX + 10} y={(yPipeTop + yPipeBot) / 2 + 4} fontSize="10" fontFamily="monospace" fill={accent}>
+                            1D({calc.dCm}cm / {calc.outletPipeNom})
+                        </text>
+                    )}
+                    <text x={dimX + 10} y={(yPipeBot + yBotLine) / 2 + 4} fontSize="10" fontFamily="monospace" fill={fg}>
+                        {calc.botCm}cm以上
                     </text>
                 </svg>
+            );
+        };
+
+        // 4.2c 筏基多格連通水池「水位差階梯剖面圖」組件 (SVG)
+        const RaftTankCadDiagram = ({ calc }) => {
+            // 取出各不同階數代表 (最多畫 5 格，讓階梯水位清晰好讀)
+            const stepsMap = [];
+            const seen = new Set();
+            (calc.raftRows || []).forEach(r => {
+                if (!seen.has(r.step)) { seen.add(r.step); stepsMap.push(r); }
+            });
+            stepsMap.sort((a, b) => a.step - b.step);
+            const shown = stepsMap.slice(0, 5);
+            const countShown = Math.max(1, shown.length);
+
+            const W = 470, H = 200;
+            const padL = 44, padR = 16, topY = 26, botY = 162;
+            const plotW = W - padL - padR;
+            const wallW = 8;
+            const cellW = (plotW - (countShown - 1) * wallW) / countShown;
+            const maxDepthM = Math.max(0.5, calc.depthM);
+            const pxOfM = (m) => (Math.max(0, Math.min(maxDepthM, m)) / maxDepthM) * (botY - topY);
+
+            const yTopDead = topY + pxOfM(calc.topM);
+            const yMainEffBot = botY - pxOfM(calc.vortexM + calc.footM);
+
+            return (
+                <div className="w-full">
+                    <div className="text-xs font-semibold text-slate-600 mb-1 flex justify-between">
+                        <span>筏基連通水位差階梯剖面示意</span>
+                        <span className="font-mono text-blue-600">單級水位差 ΔH = {calc.deltaHUsedM.toFixed(2)} m</span>
+                    </div>
+                    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none bg-[#18222b] rounded-lg">
+                        {/* 左側池深標尺 */}
+                        <line x1={26} y1={topY} x2={26} y2={botY} stroke="#94a3b8" strokeWidth="1" />
+                        <line x1={22} y1={topY} x2={34} y2={topY} stroke="#94a3b8" strokeWidth="1" />
+                        <line x1={22} y1={botY} x2={34} y2={botY} stroke="#94a3b8" strokeWidth="1" />
+                        <text x={18} y={(topY + botY) / 2} textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#e2e8f0" transform={`rotate(-90 18 ${(topY + botY) / 2})`}>
+                            {calc.depthCm}cm
+                        </text>
+
+                        {/* 外框頂板與底板 */}
+                        <rect x={padL} y={topY} width={plotW} height={botY - topY} fill="#0f172a" stroke="#e2e8f0" strokeWidth="1.8" />
+
+                        {/* 逐格繪製水體與隔牆 */}
+                        {shown.map((cell, idx) => {
+                            const cx = padL + idx * (cellW + wallW);
+                            const cellDepthM = cell.cellDepthCm / 100;
+                            const cellFloorY = topY + pxOfM(cellDepthM);
+                            const drawFloorY = Math.min(botY, cellFloorY);
+                            const effH = cell.effHM;
+                            // 視覺上將 ΔH 略微強調以利辨識階梯
+                            const waterTopY = Math.min(drawFloorY - 4, yTopDead + idx * Math.max(5, pxOfM(calc.deltaHUsedM) * 1.4));
+                            const effBotY = idx === 0 ? yMainEffBot : drawFloorY;
+                            const effHeightPx = Math.max(0, effBotY - waterTopY);
+
+                            return (
+                                <g key={cell.id}>
+                                    {/* 若此格較淺，畫出抬高底板 */}
+                                    {drawFloorY < botY - 2 && (
+                                        <rect x={cx} y={drawFloorY} width={cellW} height={botY - drawFloorY} fill="#334155" stroke="#94a3b8" strokeWidth="0.8" />
+                                    )}
+                                    {/* 有效水體 */}
+                                    {effHeightPx > 0 && (
+                                        <rect x={cx + 1} y={waterTopY} width={cellW - 2} height={effHeightPx} fill="#2563eb" fillOpacity="0.65" />
+                                    )}
+                                    {/* 第 1 格底部死水 (底閥 + 1.65D) */}
+                                    {idx === 0 && (
+                                        <>
+                                            <rect x={cx + 1} y={yMainEffBot} width={cellW - 2} height={Math.max(0, botY - yMainEffBot - 1)} fill="#475569" fillOpacity="0.65" />
+                                            {/* 吸水管與底閥示意 */}
+                                            <line x1={cx + cellW * 0.38} y1={topY - 12} x2={cx + cellW * 0.38} y2={botY - pxOfM(calc.footM) + 4} stroke="#e879f9" strokeWidth="2.4" />
+                                            <rect x={cx + cellW * 0.38 - 5} y={botY - pxOfM(calc.footM) + 2} width={10} height={8} fill="#e879f9" rx="1" />
+                                        </>
+                                    )}
+                                    {/* 水面線 */}
+                                    <line x1={cx + 1} y1={waterTopY} x2={cx + cellW - 1} y2={waterTopY} stroke="#38bdf8" strokeWidth="1.6" />
+                                    {/* 格號與有效深文字 */}
+                                    <text x={cx + cellW / 2} y={waterTopY + Math.min(18, effHeightPx / 2 + 4)} textAnchor="middle" fontSize="10" fontWeight="700" fontFamily="monospace" fill="#ffffff">
+                                        {cell.effHM.toFixed(2)}m
+                                    </text>
+                                    <text x={cx + cellW / 2} y={botY + 15} textAnchor="middle" fontSize="9.5" fill="#cbd5e1">
+                                        {cell.name} (階{cell.step})
+                                    </text>
+
+                                    {/* 隔牆與底部連通管/連通開孔 */}
+                                    {idx < countShown - 1 && (
+                                        <g>
+                                            <rect x={cx + cellW} y={topY} width={wallW} height={botY - topY - 22} fill="#64748b" />
+                                            {/* 底部連通開孔/連通管標示 */}
+                                            <rect x={cx + cellW - 1} y={botY - 22} width={wallW + 2} height={14} fill="#0ea5e9" fillOpacity="0.85" />
+                                            <rect x={cx + cellW} y={botY - 8} width={wallW} height={8} fill="#64748b" />
+                                        </g>
+                                    )}
+                                </g>
+                            );
+                        })}
+
+                        {/* 底部圖例 */}
+                        <text x={padL} y={192} fontSize="9.5" fill="#94a3b8" fontFamily="monospace">
+                            {calc.connDesc} ｜ A={calc.connAreaM2.toFixed(3)}m² ｜ Q={calc.qM3s.toFixed(3)}m³/s
+                            {stepsMap.length > 5 ? ` (僅繪前5階，共${stepsMap.length}階)` : ''}
+                        </text>
+                    </svg>
+                </div>
             );
         };
 
@@ -736,13 +1089,15 @@
                     if (saved) {
                         const parsed = JSON.parse(saved);
                         if (parsed && Array.isArray(parsed.systems) && parsed.systems.length > 0) {
-                            parsed.systems = parsed.systems.map(s => s.roofHCm !== undefined ? s : {
-                                ...s,
-                                roofShape: 'cylinder', roofDCm: 123, roofHCm: 180, roofLCm: 150, roofWCm: 120,
-                                roofAutoTop20: true, roofTopCustomCm: 36, roofOutletPipe: '65A', roofPipeODCm: 7.7,
-                                roofVortexMult: 1.65, roofVortexAuto: true, roofVortexCustomCm: 12.6, roofBottomMinCm: 15,
-                                roofPiMode: '3.14', roofCadDark: true,
-                                roofReqItems: { hydrant1: true, hydrant2: false, sprinkler: true, waterMist: true, foam: false, standpipe: false, relay: false }
+                            parsed.systems = parsed.systems.map(s => {
+                                let ns = s;
+                                if (ns.roofHCm === undefined) {
+                                    ns = { ...ns, roofShape: 'cylinder', roofDCm: 123, roofHCm: 180, roofLCm: 160, roofWCm: 130, roofTopMode: '20pct', roofOutletType: 'side', roofOutletPipe: '65A', roofPipeRefMode: 'od', roofVortexMult: 1.65, roofVortexAuto: true, roofBottomMinCm: 15, roofPiMode: '3.14', roofCadDark: true, roofReqRule: 'max_only', roofReqItems: { hydrant1: true, hydrant2: false, sprinkler: true, waterMist: true, foam: false, standpipe: false } };
+                                }
+                                if (!Array.isArray(ns.ugRaftCells)) {
+                                    ns = { ...ns, ugMode: 'raft', ugDepthCm: 185, ugTopCm: 20, ugSuctionPipe: '150A', ugVortexAuto: true, ugVortexCm: 25, ugFootValveCm: 30, ugConnType: 'rect', ugConnCount: 1, ugConnDiaMm: 150, ugConnWidthCm: 60, ugConnHeightCm: 60, ugTotalFlowLpm: 1150, ugDeltaHAuto: true, ugDeltaHCustomM: 0.01, ugRaftCells: [{ id: 1, name: '①', area: 15.80, step: 0, customDepthCm: '' }, { id: 2, name: '②', area: 14.05, step: 1, customDepthCm: '' }, { id: 3, name: '③', area: 14.76, step: 2, customDepthCm: '' }, { id: 4, name: '④', area: 14.76, step: 3, customDepthCm: '' }] };
+                                }
+                                return ns;
                             });
                             return parsed;
                         }
@@ -1031,85 +1386,241 @@
                 }
             }, [sys.foamMode, sys.foamLiquidType, sys.foamRatio, sys.foamArea, sys.foamDuration, sys.foamPipeVolL, sys.foamSafetyPct, sys.foamMobileCount, sys.foamMobileFlow, sys.foamMobileMin]);
 
-            // --- 7.6 屋頂水塔 (台灣消防圖審 1.65D + D + 15cm 標準算法) & 地下蓄水池 ---
+            // --- 7.6 屋頂水塔 / RC水箱 / 中繼水箱 (支援側出/底出、3種管徑基準、3種法規合併規則) ---
             const roofCalc = useMemo(() => {
                 const n = Math.max(1, Number(sys.roofCount) || 1);
                 const shape = sys.roofShape || 'cylinder';
-                // 相容舊版 localStorage (若沒有 cm 欄位則自動取預設範例 123×180)
+                const outletType = sys.roofOutletType || 'side'; // 'side' | 'bottom'
                 const hCm = Math.max(1, Number(sys.roofHCm ?? 180) || 180);
                 const dTankCm = Math.max(1, Number(sys.roofDCm ?? 123) || 123);
-                const lCm = Math.max(1, Number(sys.roofLCm ?? 150) || 150);
-                const wCm = Math.max(1, Number(sys.roofWCm ?? 120) || 120);
+                const lCm = Math.max(1, Number(sys.roofLCm ?? 160) || 160);
+                const wCm = Math.max(1, Number(sys.roofWCm ?? 130) || 130);
 
-                const autoTop20 = sys.roofAutoTop20 !== undefined ? sys.roofAutoTop20 : true;
-                const topCm = autoTop20 ? Number((hCm - hCm * 0.8).toFixed(1)) : Math.max(0, Number(sys.roofTopCustomCm ?? 36) || 0);
+                // 上方無效高度模式 ('20cm' | '20pct' | 'zero' | 'custom')
+                const topMode = sys.roofTopMode || (sys.roofAutoTop20 === false ? 'custom' : '20pct');
+                const topCm = topMode === '20pct'
+                    ? Number((hCm - hCm * 0.8).toFixed(1))
+                    : topMode === '20cm' ? 20
+                    : topMode === 'zero' ? 0
+                    : Math.max(0, Number(sys.roofTopCustomCm ?? 20) || 0);
 
-                const pipeSpec = PIPE_SPECS.find(p => p.nom === (sys.roofOutletPipe || '65A')) || PIPE_SPECS[4];
-                const dCm = Math.max(0, Number(sys.roofPipeODCm ?? 7.7) || 0);
+                // 出水管徑 D 取值基準 ('od' | 'id' | 'nom' | 'custom')
+                const outletPipeNom = sys.roofOutletPipe || '65A';
+                const pipeSpec = PIPE_SPECS.find(p => p.nom === outletPipeNom) || PIPE_SPECS[4];
+                const pipeRefMode = sys.roofPipeRefMode || 'od';
+                const roundUpInt = !!sys.roofRoundUpInt;
+
+                const dRawCm = pipeRefMode === 'od' ? pipeSpec.odCm
+                    : pipeRefMode === 'id' ? Number((pipeSpec.idSch40 / 10).toFixed(2))
+                    : pipeRefMode === 'nom' ? pipeSpec.nomCm
+                    : Math.max(0, Number(sys.roofPipeCustomCm ?? 7.7) || 0);
+
+                // 鋼管外徑圖面慣例 (如 65A: 7.63 → 7.7cm)
+                const dCm = roundUpInt
+                    ? Math.ceil(dRawCm)
+                    : (pipeRefMode === 'od' ? Number((Math.ceil(dRawCm * 10) / 10).toFixed(1)) : Number(dRawCm.toFixed(2)));
+
                 const vortexMult = Math.max(0, Number(sys.roofVortexMult ?? 1.65) || 1.65);
-                const vortexAuto = sys.roofVortexAuto !== undefined ? sys.roofVortexAuto : true;
-                // 若使用標準 65A (外徑7.63cm, 圖面標7.7cm)，1.65 × 7.63 = 12.6cm，精準對齊台灣圖審算式
-                const baseOdForVortex = Math.abs(dCm - Math.ceil(pipeSpec.odCm * 10) / 10) < 0.05 ? pipeSpec.odCm : dCm;
-                const vortexCm = vortexAuto ? Number((vortexMult * baseOdForVortex).toFixed(1)) : Math.max(0, Number(sys.roofVortexCustomCm ?? 12.6) || 0);
+                const vortexAuto = sys.roofVortexAuto !== false;
+                const vortexRawCm = Number((vortexMult * dRawCm).toFixed(2));
+                const vortexCm = vortexAuto
+                    ? (roundUpInt ? Math.ceil(vortexRawCm) : Number(vortexRawCm.toFixed(pipeRefMode === 'id' ? 2 : 1)))
+                    : Math.max(0, Number(sys.roofVortexCustomCm ?? 12.6) || 0);
+
                 const botCm = Math.max(0, Number(sys.roofBottomMinCm ?? 15) || 0);
                 const domCm = sys.roofShared ? Math.max(0, Number(sys.roofDomHCm ?? 50) || 0) : 0;
 
-                // 轉公尺 (m) 並對齊 CAD 3 位小數減法
-                const hM = hCm / 100;
-                const topM = topCm / 100;
-                const vortexM = vortexCm / 100;
-                const dM = dCm / 100;
-                const botM = botCm / 100;
-                const domM = domCm / 100;
+                // 池底立管出水(bottom)免扣 1D；側壁水平出水(side)須扣 1D
+                const dDeductCm = outletType === 'bottom' ? 0 : dCm;
+                const fireEffCm = Math.max(0, Number((hCm - topCm - vortexCm - dDeductCm - botCm - domCm).toFixed(2)));
+                const fireEffM = Number((fireEffCm / 100).toFixed(4));
 
-                const totalEffM = Math.max(0, Number((hM - topM - vortexM - dM - botM).toFixed(3)));
-                const fireEffM = Math.max(0, Number((totalEffM - domM).toFixed(3)));
-                const fireEffCm = Number((fireEffM * 100).toFixed(1));
-
-                const piVal = (sys.roofPiMode || '3.14') === '3.14' ? 3.14 : Math.PI;
+                const hM = hCm / 100, topM = topCm / 100, vortexM = vortexCm / 100, dM = dDeductCm / 100, botM = botCm / 100, domM = domCm / 100;
+                const piVal = (sys.roofPiMode || '3.14') === '3.14' ? 3.14 : 3.1416;
                 const deduct = shape === 'rect' ? Math.max(0, Number(sys.roofDeductVol) || 0) : 0;
                 const dTankM = dTankCm / 100, lM = lCm / 100, wM = wCm / 100;
                 const areaM2 = shape === 'cylinder' ? Math.pow(dTankM / 2, 2) * piVal : lM * wM;
+                const areaDisp = Number(areaM2.toFixed(2));
 
                 const grossVol = n * areaM2 * hM;
-                const fireEffVol = Math.max(0, n * (areaM2 * fireEffM - deduct));
+                const calcSteps = Number(sys.roofCalcSteps) === 3 ? 3 : 2;
+                const fireEffVol = Math.max(0, n * ((calcSteps === 3 && shape === 'cylinder' ? areaDisp : areaM2) * fireEffM - deduct));
 
-                // 屋頂水箱應設容量檢討 (勾選項目取大值)
+                // 應設容量 3 種法規合併規則
+                const reqRule = sys.roofReqRule || 'max_only';
                 const reqMap = sys.roofReqItems || { hydrant1: true, sprinkler: true, waterMist: true };
-                const selectedReqs = ROOF_REQ_OPTIONS.filter(opt => reqMap[opt.key]);
-                const requiredMaxT = selectedReqs.length > 0 ? Math.max(...selectedReqs.map(o => o.tons)) : 0.5;
+                const relayMap = sys.roofRelayItems || { hydrant: true, sprinkler: true, standpipe: true, foam: false };
+
+                let selectedReqs = [];
+                let requiredMaxT = 1.0;
+                let reqSummaryLines = [];
+                let extMaxT = 0, spAddT = 0;
+
+                if (reqRule === 'relay_sum') {
+                    selectedReqs = RELAY_REQ_OPTIONS.filter(o => relayMap[o.key]);
+                    requiredMaxT = selectedReqs.reduce((s, o) => s + o.tons, 0) || 2.5;
+                    reqSummaryLines = [
+                        `${selectedReqs.map(o => `${o.tons}T(${o.label})`).join(' + ')} = ${requiredMaxT.toFixed(1)}T`
+                    ];
+                } else if (reqRule === 'max_plus_sp') {
+                    selectedReqs = ROOF_REQ_OPTIONS.filter(o => reqMap[o.key]);
+                    const extItems = selectedReqs.filter(o => !o.isStandpipe);
+                    const spItem = selectedReqs.find(o => o.isStandpipe);
+                    extMaxT = extItems.length > 0 ? Math.max(...extItems.map(o => o.tons)) : 0;
+                    spAddT = spItem ? spItem.tons : 0;
+                    requiredMaxT = Number((extMaxT + spAddT).toFixed(1)) || 0.5;
+                    reqSummaryLines = [
+                        ...extItems.map(o => `  ${o.tons.toFixed(1)}T (${o.label})`),
+                        `  → 滅火取大值 ${extMaxT.toFixed(1)}T`,
+                        ...(spItem ? [`  + ${spAddT.toFixed(1)}T (${spItem.label})`] : []),
+                        `  = ${requiredMaxT.toFixed(1)}T`
+                    ];
+                } else {
+                    selectedReqs = ROOF_REQ_OPTIONS.filter(o => reqMap[o.key]);
+                    requiredMaxT = selectedReqs.length > 0 ? Math.max(...selectedReqs.map(o => o.tons)) : 0.5;
+                    reqSummaryLines = [
+                        ...selectedReqs.map(o => `  ${o.label}  ${o.tons}T`),
+                        `  → 取大值 ${requiredMaxT}T`
+                    ];
+                }
+
                 const isOk = fireEffVol >= requiredMaxT;
 
-                // 生成圖審標準文字算式 (可直接複製貼入 AutoCAD MTEXT)
-                const heightFormula = `${hM.toFixed(2)}m - ${topM.toFixed(2)}m - ${vortexM.toFixed(3)}m - ${dM.toFixed(3)}m - ${botM.toFixed(2)}m${domM > 0 ? ` - ${domM.toFixed(2)}m(生活)` : ''} = ${fireEffM.toFixed(3)}m`;
+                // 產生標準圖審算式字串
+                const fmtM = (v) => Number(v.toFixed(4)).toString();
+                const heightPartsM = [
+                    ...(topM > 0 ? [`${fmtM(topM)}m`] : []),
+                    `${fmtM(vortexM)}m`,
+                    ...(dM > 0 ? [`${fmtM(dM)}m`] : []),
+                    `${fmtM(botM)}m`,
+                    ...(domM > 0 ? [`${fmtM(domM)}m(生活)`] : [])
+                ];
+                const heightFormula = shape === 'rect'
+                    ? `${hCm}cm - (${[topCm > 0 ? `${topCm}cm` : null, `${vortexCm}cm`, dDeductCm > 0 ? `${dDeductCm}cm` : null, `${botCm}cm`, domCm > 0 ? `${domCm}cm` : null].filter(Boolean).join(' + ')}) = ${fireEffCm}cm (${fmtM(fireEffM)}m)`
+                    : `${fmtM(hM)}m - ${heightPartsM.join(' - ')} = ${fmtM(fireEffM)}m`;
+
+                const areaFormula = shape === 'cylinder'
+                    ? `(${dTankM.toFixed(2)}/2)² × ${piVal} = ${areaDisp.toFixed(2)}m²`
+                    : `${lM.toFixed(2)}m × ${wM.toFixed(2)}m = ${areaDisp.toFixed(2)}m²`;
+
                 const volFormula = shape === 'cylinder'
-                    ? `${n > 1 ? `${n} × ` : ''}${fireEffM.toFixed(3)} × (${dTankM.toFixed(2)}/2)² × ${piVal === 3.14 ? '3.14' : '3.1416'} = ${fireEffVol.toFixed(2)}m³ ${isOk ? '>' : '<'} ${requiredMaxT}m³ ...${isOk ? 'OK' : 'NG'}`
-                    : `${n > 1 ? `${n} × ` : ''}${fireEffM.toFixed(3)} × ${lM.toFixed(2)} × ${wM.toFixed(2)}${deduct > 0 ? ` - ${deduct}` : ''} = ${fireEffVol.toFixed(2)}m³ ${isOk ? '>' : '<'} ${requiredMaxT}m³ ...${isOk ? 'OK' : 'NG'}`;
+                    ? (calcSteps === 3
+                        ? `${areaDisp.toFixed(2)}m² × ${fmtM(fireEffM)}m${n > 1 ? ` × ${n}` : ''} = ${fireEffVol.toFixed(2)}m³ ${isOk ? '>' : '<'} ${requiredMaxT}T ...${isOk ? 'OK' : 'NG'}`
+                        : `${fmtM(fireEffM)} × (${dTankM.toFixed(2)}/2)² × ${piVal}${n > 1 ? ` × ${n}` : ''} = ${fireEffVol.toFixed(2)}m³ ${isOk ? '>' : '<'} ${requiredMaxT}m³ ...${isOk ? 'OK' : 'NG'}`)
+                    : `${lM.toFixed(2)}m × ${wM.toFixed(2)}m × ${fmtM(fireEffM)}m${n > 1 ? ` × ${n}` : ''}${deduct > 0 ? ` - ${deduct}` : ''} = ${fireEffVol.toFixed(2)}m³ ${isOk ? '>' : '<'} ${requiredMaxT}m³ ...${isOk ? 'OK' : 'NG'}`;
 
                 const cadCopyText = [
-                    '屋頂水箱應設容量檢討：',
-                    ...selectedReqs.map(r => `  ${r.label}  ${r.tons}T`),
-                    `  → 取大值 ${requiredMaxT}T`,
+                    reqRule === 'relay_sum' ? '中繼消防水箱應設容量檢討：' : '屋頂水箱應設容量檢討：',
+                    ...reqSummaryLines,
                     '',
-                    '屋頂水箱容量檢討：',
+                    reqRule === 'relay_sum' ? '中繼水箱有效水量檢討：' : '屋頂水箱容量檢討：',
                     `(1) 消防水箱有效高度 = ${heightFormula}`,
-                    `(2) 消防水箱有效容量 = ${volFormula}`
+                    ...(calcSteps === 3 ? [`(2) 消防水箱有效面積 = ${areaFormula}`, `(3) 消防水箱有效容量 = ${volFormula}`] : [`(2) 消防水箱有效容量 = ${volFormula}`])
                 ].join('\n');
 
                 return {
-                    hCm, dTankCm, lCm, wCm, autoTop20, topCm, dCm, vortexMult, vortexCm, botCm, domCm,
-                    hM, topM, vortexM, dM, botM, domM, totalEffM, fireEffM, fireEffCm, piVal,
-                    areaM2, grossVol, fireEffVol, selectedReqs, requiredMaxT, isOk,
-                    heightFormula, volFormula, cadCopyText
+                    shape, outletType, outletPipeNom, pipeRefMode, roundUpInt, topMode, calcSteps, reqRule,
+                    hCm, dTankCm, lCm, wCm, topCm, dRawCm, dCm, dDeductCm, vortexMult, vortexRawCm, vortexCm, botCm, domCm,
+                    hM, topM, vortexM, dM, botM, domM, fireEffM, fireEffCm, piVal,
+                    areaM2, areaDisp, grossVol, fireEffVol,
+                    selectedReqs, extMaxT, spAddT, requiredMaxT, isOk,
+                    heightFormula, areaFormula, volFormula, cadCopyText
                 };
-            }, [sys.roofCount, sys.roofShape, sys.roofHCm, sys.roofDCm, sys.roofLCm, sys.roofWCm, sys.roofAutoTop20, sys.roofTopCustomCm, sys.roofOutletPipe, sys.roofPipeODCm, sys.roofVortexMult, sys.roofVortexAuto, sys.roofVortexCustomCm, sys.roofBottomMinCm, sys.roofDeductVol, sys.roofShared, sys.roofDomHCm, sys.roofPiMode, sys.roofReqItems]);
+            }, [sys.roofCount, sys.roofShape, sys.roofOutletType, sys.roofHCm, sys.roofDCm, sys.roofLCm, sys.roofWCm, sys.roofTopMode, sys.roofAutoTop20, sys.roofTopCustomCm, sys.roofOutletPipe, sys.roofPipeRefMode, sys.roofPipeCustomCm, sys.roofVortexMult, sys.roofVortexAuto, sys.roofVortexCustomCm, sys.roofRoundUpInt, sys.roofBottomMinCm, sys.roofDeductVol, sys.roofShared, sys.roofDomHCm, sys.roofPiMode, sys.roofCalcSteps, sys.roofReqRule, sys.roofReqItems, sys.roofRelayItems]);
 
+            // --- 7.6b 地下(筏基)蓄水池計算 (單槽矩形 & 筏基多格連通水位差公式 H=(Q/3.32A)²) ---
             const ugCalc = useMemo(() => {
+                const mode = sys.ugMode || 'single';
+                const suctionNom = sys.ugSuctionPipe || '150A';
+                const pipeSp = PIPE_SPECS.find(p => p.nom === suctionNom);
+                const suctionIdCm = pipeSp ? pipeSp.idSch40 / 10 : (suctionNom === '300A' ? 30.0 : 15.1);
+                const vortexAuto = sys.ugVortexAuto !== false;
+                const vortexCm = vortexAuto ? Math.ceil(1.65 * suctionIdCm) : Math.max(0, Number(sys.ugVortexCm ?? 25) || 0);
+                const vortexM = vortexCm / 100;
+
+                if (mode === 'raft') {
+                    const depthCm = Math.max(10, Number(sys.ugDepthCm ?? 185) || 185);
+                    const topCm = Math.max(0, Number(sys.ugTopCm ?? 20) || 0);
+                    const footCm = sys.ugHasSump ? 0 : Math.max(0, Number(sys.ugFootValveCm ?? 30) || 0);
+                    const depthM = depthCm / 100, topM = topCm / 100, footM = footCm / 100;
+
+                    // 第 1 格 (吸水主槽) 基準有效水深
+                    const mainBaseEffM = Math.max(0, Number((depthM - topM - vortexM - footM).toFixed(3)));
+
+                    // 連通管/開孔斷面積 A (m²) 與水位差 H = (Q / (3.32 * A))²
+                    const connType = sys.ugConnType || 'rect';
+                    const connCount = Math.max(1, Number(sys.ugConnCount) || 1);
+                    let connAreaM2 = 0.36;
+                    let connDesc = '';
+                    if (connType === 'pipe') {
+                        const diaM = Math.max(0.01, (Number(sys.ugConnDiaMm) || 150) / 1000);
+                        connAreaM2 = connCount * Math.pow(diaM / 2, 2) * 3.1416;
+                        connDesc = `${connCount}支 Ø${sys.ugConnDiaMm || 150}mm 連通管`;
+                    } else {
+                        const wM = Math.max(0.05, (Number(sys.ugConnWidthCm) || 60) / 100);
+                        const hM = Math.max(0.05, (Number(sys.ugConnHeightCm) || 60) / 100);
+                        connAreaM2 = connCount * wM * hM;
+                        connDesc = `${connCount}處 ${sys.ugConnWidthCm || 60}×${sys.ugConnHeightCm || 60}cm 連通口`;
+                    }
+
+                    const totalFlowLpm = Math.max(0, Number(sys.ugTotalFlowLpm) || 0);
+                    const qM3s = totalFlowLpm / 60000;
+                    const deltaHRawM = connAreaM2 > 0 ? Math.pow(qM3s / (3.32 * connAreaM2), 2) : 0;
+                    // 台灣審圖慣例：無條件進位至 0.01m (1cm)，且至少保底 0.01m
+                    const deltaHAutoM = Math.max(0.01, Math.ceil(deltaHRawM * 100) / 100);
+                    const deltaHUsedM = sys.ugDeltaHAuto !== false ? deltaHAutoM : Math.max(0, Number(sys.ugDeltaHCustomM ?? 0.01) || 0);
+
+                    const cells = Array.isArray(sys.ugRaftCells) && sys.ugRaftCells.length > 0
+                        ? sys.ugRaftCells
+                        : [{ id: 1, name: '①', area: 15.8, step: 0, customDepthCm: '' }];
+
+                    const raftRows = cells.map(c => {
+                        const area = Math.max(0, Number(c.area) || 0);
+                        const step = Math.max(0, Number(c.step) || 0);
+                        const hasCustomD = c.customDepthCm !== '' && c.customDepthCm !== undefined && Number(c.customDepthCm) > 0;
+                        const cellDepthCm = hasCustomD ? Number(c.customDepthCm) : depthCm;
+                        // 若非主槽且有獨立較淺池深 (如 CTCI 397cm 深坑槽 + 320cm 一般槽)
+                        const baseCapM = (step > 0 && hasCustomD)
+                            ? Math.min(Math.max(0, (cellDepthCm - topCm) / 100), mainBaseEffM)
+                            : mainBaseEffM;
+                        const effHM = Math.max(0, Number((baseCapM - step * deltaHUsedM).toFixed(3)));
+                        const volT = area * effHM;
+                        const grossCellT = area * Math.max(0, (cellDepthCm - topCm) / 100);
+                        return { ...c, area, step, cellDepthCm, effHM, volT, grossCellT };
+                    });
+
+                    const totalArea = raftRows.reduce((s, r) => s + r.area, 0);
+                    const effVol = raftRows.reduce((s, r) => s + r.volT, 0);
+                    const grossVol = raftRows.reduce((s, r) => s + r.grossCellT, 0);
+                    const runtimeMin = q0 > 0 ? (effVol * 1000) / q0 : 0;
+                    const intakePorts = effVol >= 120 ? 3 : effVol >= 40 ? 2 : effVol >= 20 ? 1 : 0;
+
+                    const cadCopyText = [
+                        '地下(筏基)消防蓄水池有效水量檢討：',
+                        `1. 基準有效水深 = ${depthM.toFixed(2)}m - ${topM.toFixed(2)}m(上方) - ${vortexM.toFixed(2)}m(1.65D) - ${footM.toFixed(2)}m(底閥) = ${mainBaseEffM.toFixed(2)}m`,
+                        `2. 連通水位差 (${connDesc}, A=${connAreaM2.toFixed(3)}m², Q=${totalFlowLpm}L/min=${qM3s.toFixed(3)}m³/s)：`,
+                        `   H = (Q / 3.32A)² = (${qM3s.toFixed(3)} / (3.32 × ${connAreaM2.toFixed(3)}))² = ${deltaHRawM.toFixed(4)}m → 採 ${deltaHUsedM.toFixed(2)}m`,
+                        '3. 各格有效水量明細：',
+                        ...raftRows.map(r => `   ${r.name} (階${r.step})：${r.area.toFixed(2)}m² × ${r.effHM.toFixed(2)}m = ${r.volT.toFixed(2)}T`),
+                        `   合計有效水量 = ${effVol.toFixed(2)}T (採 ${Math.floor(effVol)}T) ｜ 總儲水量(扣上方) = ${grossVol.toFixed(2)}T`
+                    ].join('\n');
+
+                    return {
+                        mode: 'raft', depthCm, depthM, topCm, topM, vortexCm, vortexM, footCm, footM, mainBaseEffM,
+                        connType, connAreaM2, connDesc, totalFlowLpm, qM3s, deltaHRawM, deltaHAutoM, deltaHUsedM,
+                        raftRows, totalArea, grossVol, effVol, fireEffH: mainBaseEffM, runtimeMin, intakePorts,
+                        botD: footM + vortexM, domH: 0, domVol: 0, over45m: false, cut45H: mainBaseEffM, cadCopyText
+                    };
+                }
+
+                // 單槽矩形模式 (支援加計 1.65D 防渦流)
                 const n = Math.max(1, Number(sys.ugCount) || 1);
                 const area = Math.max(0, Number(sys.ugL) || 0) * Math.max(0, Number(sys.ugW) || 0);
                 const H = Math.max(0, Number(sys.ugH) || 0);
                 const topD = Math.max(0, Number(sys.ugTopDead) || 0);
-                const botD = sys.ugHasSump ? 0 : Math.max(0, Number(sys.ugBotDead) || 0);
+                const botBase = sys.ugHasSump ? 0 : Math.max(0, Number(sys.ugBotDead) || 0);
+                const addVortex = sys.ugUseVortexSingle ? vortexM : 0;
+                const botD = botBase + addVortex;
                 const domH = sys.ugShared ? Math.max(0, Number(sys.ugDomH) || 0) : 0;
                 const deduct = Math.max(0, Number(sys.ugDeductVol) || 0);
                 const totalEffH = Math.max(0, H - topD - botD);
@@ -1126,44 +1637,73 @@
                 const fireEffVol45 = over45m ? Math.max(0, n * (area * cut45H - deduct)) : fireEffVol;
                 const effVol = over45m ? fireEffVol45 : fireEffVol;
                 const runtimeMin = q0 > 0 ? (effVol * 1000) / q0 : 0;
-
-                // 第185條採水口數量檢核 (20~40m3:1個, 40~120m3:2個, ≥120m3:3個)
                 const intakePorts = effVol >= 120 ? 3 : effVol >= 40 ? 2 : effVol >= 20 ? 1 : 0;
 
-                return { area, totalEffH, fireEffH, grossVol, totalEffVol, fireEffVol, domVol: Math.max(0, totalEffVol - fireEffVol), botD, domH, over45m, cut45H, effVol, runtimeMin, intakePorts };
-            }, [sys.ugCount, sys.ugL, sys.ugW, sys.ugH, sys.ugTopDead, sys.ugBotDead, sys.ugHasSump, sys.ugDeductVol, sys.ugShared, sys.ugDomH, sys.ugCheck45m, sys.ugCoverDepth, sys.ugMechSuction, q0]);
+                const cadCopyText = [
+                    '地下消防蓄水池有效水量檢討 (單槽)：',
+                    `(1) 有效水深 = ${H.toFixed(2)}m - ${topD.toFixed(2)}m(上方)${addVortex > 0 ? ` - ${addVortex.toFixed(2)}m(1.65D)` : ''} - ${botBase.toFixed(2)}m(底部)${domH > 0 ? ` - ${domH.toFixed(2)}m(生活)` : ''} = ${fireEffH.toFixed(2)}m`,
+                    `(2) 有效水量 = ${n > 1 ? `${n} × ` : ''}${sys.ugL}m × ${sys.ugW}m × ${fireEffH.toFixed(2)}m${deduct > 0 ? ` - ${deduct}` : ''} = ${effVol.toFixed(2)}T`
+                ].join('\n');
+
+                return {
+                    mode: 'single', area, totalArea: area * n, totalEffH, fireEffH, grossVol, totalEffVol, fireEffVol,
+                    domVol: Math.max(0, totalEffVol - fireEffVol), botD, vortexCm, vortexM, domH, over45m, cut45H, effVol, runtimeMin, intakePorts,
+                    raftRows: [], cadCopyText
+                };
+            }, [sys.ugMode, sys.ugSuctionPipe, sys.ugVortexAuto, sys.ugVortexCm, sys.ugDepthCm, sys.ugTopCm, sys.ugFootValveCm, sys.ugConnType, sys.ugConnCount, sys.ugConnDiaMm, sys.ugConnWidthCm, sys.ugConnHeightCm, sys.ugTotalFlowLpm, sys.ugDeltaHAuto, sys.ugDeltaHCustomM, sys.ugRaftCells, sys.ugCount, sys.ugL, sys.ugW, sys.ugH, sys.ugTopDead, sys.ugBotDead, sys.ugUseVortexSingle, sys.ugHasSump, sys.ugDeductVol, sys.ugShared, sys.ugDomH, sys.ugCheck45m, sys.ugCoverDepth, sys.ugMechSuction, q0]);
 
             const requiredWater = useMemo(() => {
                 if (sys.reqMode === 'pump') {
                     const mins = Math.max(1, Number(sys.reqDurationMin) || 20);
-                    return { volM3: (q0 * mins) / 1000, desc: `銘牌流量 ${q0} L/min × ${mins} 分鐘` };
+                    return { volM3: (q0 * mins) / 1000, sumFlowLpm: q0, desc: `銘牌流量 ${q0} L/min × ${mins} 分鐘`, items: [] };
                 }
                 if (sys.reqMode === 'equipment') {
-                    let totalL = 0;
-                    const parts = [];
+                    let totalM3 = 0;
+                    let sumFlowLpm = 0;
+                    const items = [];
                     if (sys.useHydrant) {
-                        const f = sys.hydrantType === '1' ? 130 : sys.hydrantType === '2_80' ? 80 : 60;
+                        const f = sys.hydrantType === '1' ? 130 : sys.hydrantType === '1_150' ? 150 : sys.hydrantType === '2_80' ? 80 : 60;
                         const c = Math.max(1, Number(sys.hydrantCount) || 2);
-                        totalL += f * c * 20;
-                        parts.push(`消防栓 ${((f * c * 20) / 1000).toFixed(2)}m³`);
+                        const vol = (f * c * 20) / 1000;
+                        totalM3 += vol; sumFlowLpm += f * c;
+                        items.push(`室內栓(${f}×${c}支×20分=${vol.toFixed(1)}T)`);
+                    }
+                    if (sys.useOutdoorHydrant) {
+                        const f = Number(sys.outdoorFlow) || 400;
+                        const c = Math.max(1, Number(sys.outdoorCount) || 2);
+                        const m = Number(sys.outdoorMin) || 30;
+                        const vol = (f * c * m) / 1000;
+                        totalM3 += vol; sumFlowLpm += f * c;
+                        items.push(`室外栓(${f}×${c}支×${m}分=${vol.toFixed(1)}T)`);
                     }
                     if (sys.useSprinkler) {
                         const f = Number(sys.sprinklerFlow) || 80;
                         const c = Math.max(1, Number(sys.sprinklerCount) || 10);
-                        totalL += f * c * 20;
-                        parts.push(`撒水 ${((f * c * 20) / 1000).toFixed(2)}m³`);
+                        const vol = (f * c * 20) / 1000;
+                        totalM3 += vol; sumFlowLpm += f * c;
+                        items.push(`撒水(${f}×${c}顆×20分=${vol.toFixed(1)}T)`);
                     }
                     if (sys.useFoamInReq) {
-                        totalL += foamCalc.pureWaterL;
-                        parts.push(`泡沫純水 ${(foamCalc.pureWaterL / 1000).toFixed(2)}m³`);
+                        const vol = foamCalc.pureWaterL / 1000;
+                        totalM3 += vol; sumFlowLpm += foamCalc.flowLpm;
+                        items.push(`泡沫(${vol.toFixed(1)}T)`);
                     }
-                    return { volM3: totalL / 1000, desc: parts.length ? parts.join(' ＋ ') : '請至少勾選一項滅火設備' };
+                    if (sys.useDedicatedInReq) {
+                        const area = Math.max(0, Number(sys.buildingArea) || 0);
+                        const div = sys.dedicatedType === 'general' ? 7500 : 12500;
+                        const vol = Math.max(1, Math.ceil(area / div)) * 20;
+                        totalM3 += vol;
+                        items.push(`第185條採水(${vol}T)`);
+                    }
+                    const otherT = Math.max(0, Number(sys.otherWaterT) || 0);
+                    if (otherT > 0) { totalM3 += otherT; items.push(`其他(${otherT}T)`); }
+                    return { volM3: totalM3, sumFlowLpm, desc: items.length ? items.join(' ＋ ') : '請至少勾選一項滅火設備', items };
                 }
                 const area = Math.max(0, Number(sys.buildingArea) || 0);
                 const div = sys.dedicatedType === 'general' ? 7500 : 12500;
                 const units = Math.max(1, Math.ceil(area / div));
-                return { volM3: units * 20, desc: `第185條：${area.toLocaleString()}m² ÷ ${div.toLocaleString()} (進位=${units}) × 20m³` };
-            }, [sys.reqMode, sys.reqDurationMin, q0, sys.useHydrant, sys.hydrantType, sys.hydrantCount, sys.useSprinkler, sys.sprinklerFlow, sys.sprinklerCount, sys.useFoamInReq, foamCalc.pureWaterL, sys.dedicatedType, sys.buildingArea]);
+                return { volM3: units * 20, sumFlowLpm: q0, desc: `第185條：${area.toLocaleString()}m² ÷ ${div.toLocaleString()} (進位=${units}) × 20m³`, items: [] };
+            }, [sys.reqMode, sys.reqDurationMin, q0, sys.useHydrant, sys.hydrantType, sys.hydrantCount, sys.useOutdoorHydrant, sys.outdoorFlow, sys.outdoorCount, sys.outdoorMin, sys.useSprinkler, sys.sprinklerFlow, sys.sprinklerCount, sys.useFoamInReq, foamCalc.pureWaterL, foamCalc.flowLpm, sys.useDedicatedInReq, sys.otherWaterT, sys.dedicatedType, sys.buildingArea]);
 
             const isTankSufficient = requiredWater.volM3 > 0 && ugCalc.effVol >= requiredWater.volM3;
             const tankRatioPct = requiredWater.volM3 > 0 ? Math.min(200, (ugCalc.effVol / requiredWater.volM3) * 100) : 0;
@@ -1389,10 +1929,21 @@
                                 <h2 className="text-base font-bold bg-slate-100 px-3 py-1.5 border-l-4 border-cyan-600 mb-3">三、地下蓄水池與屋頂水塔有效水量檢核</h2>
                                 <div className="grid grid-cols-2 gap-4 text-xs">
                                     <div className="border border-slate-300 p-3 rounded space-y-1">
-                                        <div className="font-bold text-slate-800">地下消防蓄水池 ({sys.ugCount}座, {sys.ugL}×{sys.ugW}×{sys.ugH}m)</div>
-                                        <div>有效水深：{ugCalc.fireEffH.toFixed(2)}m (扣上{sys.ugTopDead}m / 扣底{ugCalc.botD}m)</div>
-                                        <div>消防有效水量：<strong className="font-mono text-sm">{ugCalc.effVol.toFixed(2)} m³</strong> (可維持 Q₀ 放水 {ugCalc.runtimeMin.toFixed(1)} 分鐘)</div>
-                                        <div>法定需求水量：<strong className="font-mono">{requiredWater.volM3.toFixed(2)} m³</strong> → <span className={isTankSufficient ? 'text-green-700 font-bold' : 'text-red-700 font-bold'}>{isTankSufficient ? '合格' : '不足'}</span></div>
+                                        {ugCalc.mode === 'raft' ? (
+                                            <>
+                                                <div className="font-bold text-slate-800">地下(筏基)多格連通消防水池 ({ugCalc.raftRows.length} 格, 總面積 {ugCalc.totalArea.toFixed(2)}m²)</div>
+                                                <div>主槽基準有效水深：{ugCalc.mainBaseEffM.toFixed(2)}m ({ugCalc.depthM.toFixed(2)} - 上{ugCalc.topM.toFixed(2)} - 1.65D {ugCalc.vortexM.toFixed(2)} - 底閥{ugCalc.footM.toFixed(2)})</div>
+                                                <div>連通水位差 ({ugCalc.connDesc})：H = (Q/3.32A)² = {ugCalc.deltaHRawM.toFixed(4)}m → 採 <strong>{ugCalc.deltaHUsedM.toFixed(2)}m/級</strong></div>
+                                                <div>消防有效水量：<strong className="font-mono text-sm">{ugCalc.effVol.toFixed(2)} T (採 {Math.floor(ugCalc.effVol)}T)</strong> ｜ 總儲水量：{ugCalc.grossVol.toFixed(1)}T</div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <div className="font-bold text-slate-800">地下消防蓄水池 ({sys.ugCount}座, {sys.ugL}×{sys.ugW}×{sys.ugH}m)</div>
+                                                <div>有效水深：{ugCalc.fireEffH.toFixed(2)}m (扣上{sys.ugTopDead}m / 扣底{ugCalc.botD.toFixed(2)}m)</div>
+                                                <div>消防有效水量：<strong className="font-mono text-sm">{ugCalc.effVol.toFixed(2)} m³</strong> (可維持 Q₀ 放水 {ugCalc.runtimeMin.toFixed(1)} 分鐘)</div>
+                                            </>
+                                        )}
+                                        <div>法定需求水量：<strong className="font-mono">{requiredWater.volM3.toFixed(2)} m³</strong> → <span className={isTankSufficient ? 'text-green-700 font-bold' : 'text-red-700 font-bold'}>{isTankSufficient ? 'OK 合格' : 'NG 不足'}</span></div>
                                         <div>第185條採水口參考：{ugCalc.intakePorts > 0 ? `需設 ${ugCalc.intakePorts} 個 (100A陽式螺牙)` : '未滿 20m³'}</div>
                                     </div>
                                     <div className="border border-slate-300 p-3 rounded space-y-1">
@@ -2025,58 +2576,233 @@
                         {/* ==================== TAB 4: TANK EFFECTIVE VOLUME ==================== */}
                         {activeTab === 'tank' && (
                             <div className="space-y-5 animate-fadeIn">
-                                {/* 地下消防蓄水池 */}
-                                <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100">
-                                    <div className="flex flex-wrap justify-between items-center gap-2 mb-4 pb-2 border-b border-gray-100">
-                                        <h3 className="text-base font-bold text-gray-800 flex items-center gap-2"><Droplets className="w-5 h-5 text-blue-600" /> 地下消防蓄水池 — 有效水量與採水口檢核</h3>
-                                        <span className="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">1 m³ = 1 噸 = 1,000 L</span>
-                                    </div>
-                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                                        <div className="lg:col-span-2 space-y-4">
-                                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                                <div><label className="text-xs text-gray-500 block mb-1">內淨長 L (m)</label><input type="number" step="0.1" value={sys.ugL} onChange={e => updateSys({ ugL: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
-                                                <div><label className="text-xs text-gray-500 block mb-1">內淨寬 W (m)</label><input type="number" step="0.1" value={sys.ugW} onChange={e => updateSys({ ugW: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
-                                                <div><label className="text-xs text-gray-500 block mb-1">內淨總高 H (m)</label><input type="number" step="0.1" value={sys.ugH} onChange={e => updateSys({ ugH: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
-                                                <div><label className="text-xs text-gray-500 block mb-1">座數 / 槽數</label><input type="number" min="1" value={sys.ugCount} onChange={e => updateSys({ ugCount: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
+                                {/* 地下(筏基)消防蓄水池 — 單槽 / 多格連通水位差雙模式 */}
+                                <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 space-y-4">
+                                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
+                                        <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
+                                            <Droplets className="w-5 h-5 text-blue-600" />
+                                            地下 / 筏基消防蓄水池 — 有效水量與水位差檢討
+                                        </h3>
+                                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                                            <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
+                                                <button onClick={() => updateSys({ ugMode: 'raft' })} className={`px-2.5 py-1 rounded ${ugCalc.mode === 'raft' ? 'bg-white text-blue-700 font-bold shadow-sm' : 'text-slate-600'}`}>筏基多格連通 (水位差)</button>
+                                                <button onClick={() => updateSys({ ugMode: 'single' })} className={`px-2.5 py-1 rounded ${ugCalc.mode === 'single' ? 'bg-white text-blue-700 font-bold shadow-sm' : 'text-slate-600'}`}>單槽矩形水池</button>
                                             </div>
-                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border">
+                                            <button
+                                                onClick={() => { navigator.clipboard?.writeText(ugCalc.cadCopyText); showToast('已複製地下/筏基水池檢討算式，可直接貼入 AutoCAD！'); }}
+                                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold"
+                                            >
+                                                <Copy className="w-3.5 h-3.5" /> 複製 CAD 算式
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {/* 實務藍圖案例一鍵帶入 */}
+                                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                                        <span className="text-slate-500 font-medium mr-1">實務案例快選：</span>
+                                        {UG_RAFT_PRESETS.map(p => (
+                                            <button
+                                                key={p.label}
+                                                onClick={() => { updateSys(p.patch); showToast(`已載入案例：${p.label}`); }}
+                                                className="px-2 py-1 rounded border bg-white border-slate-200 text-slate-700 hover:bg-blue-50 hover:border-blue-400 transition-colors"
+                                            >
+                                                {p.label}
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    {ugCalc.mode === 'raft' ? (
+                                        <div className="space-y-4">
+                                            {/* A. 主槽基準有效水深參數 */}
+                                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-slate-50 p-3.5 rounded-xl border text-xs">
                                                 <div>
-                                                    <label className="text-xs text-gray-600 font-medium block mb-1">上方無效高 (m)</label>
-                                                    <input type="number" step="0.05" value={sys.ugTopDead} onChange={e => updateSys({ ugTopDead: e.target.value })} className="w-full p-1.5 border rounded bg-white text-sm font-mono" />
-                                                    <span className="text-[11px] text-gray-400">梁深 + 頂版至溢流管底</span>
+                                                    <label className="text-gray-600 font-medium block mb-1">主槽池淨深 (cm)</label>
+                                                    <input type="number" step="5" value={sys.ugDepthCm ?? 185} onChange={e => updateSys({ ugDepthCm: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono text-sm" />
+                                                </div>
+                                                <div>
+                                                    <label className="text-gray-600 font-medium block mb-1">上方無效/通氣 (cm)</label>
+                                                    <input type="number" step="5" value={sys.ugTopCm ?? 20} onChange={e => updateSys({ ugTopCm: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono text-sm" />
+                                                </div>
+                                                <div>
+                                                    <label className="text-gray-600 font-medium block mb-1">主吸水管徑 D</label>
+                                                    <select value={sys.ugSuctionPipe || '150A'} onChange={e => updateSys({ ugSuctionPipe: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono text-sm">
+                                                        {['80A', '100A', '125A', '150A', '200A', '250A', '300A'].map(s => <option key={s} value={s}>{s}</option>)}
+                                                    </select>
                                                 </div>
                                                 <div>
                                                     <div className="flex justify-between items-center mb-1">
-                                                        <label className="text-xs text-gray-600 font-medium">底部死水高 (m)</label>
-                                                        <label className="flex items-center gap-1 text-[11px] text-blue-600 cursor-pointer"><input type="checkbox" checked={sys.ugHasSump} onChange={e => updateSys({ ugHasSump: e.target.checked })} /> 設集水坑</label>
+                                                        <label className="text-gray-600 font-medium">1.65D 防渦流(cm)</label>
+                                                        <label className="flex items-center gap-0.5 text-[10px] text-blue-600 cursor-pointer"><input type="checkbox" checked={sys.ugVortexAuto !== false} onChange={e => updateSys({ ugVortexAuto: e.target.checked, ugVortexCm: ugCalc.vortexCm })} /> 自動</label>
                                                     </div>
-                                                    <input type="number" step="0.05" value={sys.ugHasSump ? 0 : sys.ugBotDead} disabled={sys.ugHasSump} onChange={e => updateSys({ ugBotDead: e.target.value })} className={`w-full p-1.5 border rounded text-sm font-mono ${sys.ugHasSump ? 'bg-gray-100 text-gray-400' : 'bg-white'}`} />
+                                                    <input type="number" step="1" disabled={sys.ugVortexAuto !== false} value={sys.ugVortexAuto !== false ? ugCalc.vortexCm : (sys.ugVortexCm ?? 25)} onChange={e => updateSys({ ugVortexCm: e.target.value })}
+                                                        className={`w-full p-1.5 border rounded font-mono text-sm ${sys.ugVortexAuto !== false ? 'bg-slate-100 text-slate-500' : 'bg-white'}`} />
                                                 </div>
                                                 <div>
-                                                    <label className="text-xs text-gray-600 font-medium block mb-1">柱體/隔牆扣除 (m³)</label>
-                                                    <input type="number" step="0.1" value={sys.ugDeductVol} onChange={e => updateSys({ ugDeductVol: e.target.value })} className="w-full p-1.5 border rounded bg-white text-sm font-mono" />
+                                                    <div className="flex justify-between items-center mb-1">
+                                                        <label className="text-gray-600 font-medium">底閥高度 (cm)</label>
+                                                        <label className="flex items-center gap-0.5 text-[10px] text-blue-600 cursor-pointer"><input type="checkbox" checked={sys.ugHasSump} onChange={e => updateSys({ ugHasSump: e.target.checked })} /> 集水坑</label>
+                                                    </div>
+                                                    <input type="number" step="5" disabled={sys.ugHasSump} value={sys.ugHasSump ? 0 : (sys.ugFootValveCm ?? 30)} onChange={e => updateSys({ ugFootValveCm: e.target.value })}
+                                                        className={`w-full p-1.5 border rounded font-mono text-sm ${sys.ugHasSump ? 'bg-slate-100 text-slate-400' : 'bg-white'}`} />
                                                 </div>
                                             </div>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                                <div className="border rounded-lg p-3 space-y-1.5">
-                                                    <label className="flex items-center gap-2 font-medium cursor-pointer"><input type="checkbox" checked={sys.ugShared} onChange={e => updateSys({ ugShared: e.target.checked })} /> 與生活用水合用蓄水池</label>
-                                                    {sys.ugShared && <div className="flex items-center gap-2"><span>上方生活區高度:</span><input type="number" step="0.1" value={sys.ugDomH} onChange={e => updateSys({ ugDomH: e.target.value })} className="w-20 p-1 border rounded font-mono" /><span>m</span></div>}
-                                                </div>
-                                                <div className="border rounded-lg p-3 space-y-1.5">
-                                                    <label className="flex items-center gap-2 font-medium cursor-pointer"><input type="checkbox" checked={sys.ugCheck45m} onChange={e => updateSys({ ugCheck45m: e.target.checked })} /> 檢核第185條地面下 4.5m</label>
-                                                    {sys.ugCheck45m && (
-                                                        <div className="flex flex-wrap items-center gap-2">
-                                                            <span>覆土深:</span><input type="number" step="0.1" value={sys.ugCoverDepth} onChange={e => updateSys({ ugCoverDepth: e.target.value })} className="w-16 p-1 border rounded font-mono" /><span>m</span>
-                                                            <label className="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked={sys.ugMechSuction} onChange={e => updateSys({ ugMechSuction: e.target.checked })} /> 機械引水</label>
+
+                                            {/* B. 連通管/連通開孔 水位差公式 H = (Q / 3.32A)² */}
+                                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                                <div className="lg:col-span-6 bg-blue-50/60 p-4 rounded-xl border border-blue-200 space-y-3 text-xs">
+                                                    <div className="flex flex-wrap justify-between items-center gap-1">
+                                                        <span className="font-bold text-blue-900 text-sm">連通孔口水位差計算</span>
+                                                        <span className="font-mono text-blue-700 bg-white px-2 py-0.5 rounded border border-blue-200">H = (Q / 3.32A)²</span>
+                                                    </div>
+
+                                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                                        <div className="col-span-2">
+                                                            <label className="text-slate-600 block mb-1">連通構造類型</label>
+                                                            <div className="flex gap-1 bg-white p-0.5 rounded border">
+                                                                <button onClick={() => updateSys({ ugConnType: 'rect' })} className={`flex-1 py-1 rounded font-medium ${ugCalc.connType === 'rect' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}>矩形連通開孔</button>
+                                                                <button onClick={() => updateSys({ ugConnType: 'pipe' })} className={`flex-1 py-1 rounded font-medium ${ugCalc.connType === 'pipe' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}>圓形連通管</button>
+                                                            </div>
                                                         </div>
-                                                    )}
+                                                        <div>
+                                                            <label className="text-slate-600 block mb-1">{ugCalc.connType === 'pipe' ? '支數 (支)' : '開孔數 (處)'}</label>
+                                                            <input type="number" min="1" value={sys.ugConnCount ?? 1} onChange={e => updateSys({ ugConnCount: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono text-sm" />
+                                                        </div>
+                                                        {ugCalc.connType === 'pipe' ? (
+                                                            <div>
+                                                                <label className="text-slate-600 block mb-1">管徑 (mm)</label>
+                                                                <input type="number" step="25" value={sys.ugConnDiaMm ?? 150} onChange={e => updateSys({ ugConnDiaMm: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono text-sm" />
+                                                            </div>
+                                                        ) : (
+                                                            <div>
+                                                                <label className="text-slate-600 block mb-1">孔寬×孔高(cm)</label>
+                                                                <div className="flex items-center gap-1">
+                                                                    <input type="number" step="10" value={sys.ugConnWidthCm ?? 60} onChange={e => updateSys({ ugConnWidthCm: e.target.value })} className="w-full p-1 border rounded bg-white font-mono text-xs text-center" />
+                                                                    <span>×</span>
+                                                                    <input type="number" step="10" value={sys.ugConnHeightCm ?? 60} onChange={e => updateSys({ ugConnHeightCm: e.target.value })} className="w-full p-1 border rounded bg-white font-mono text-xs text-center" />
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                    </div>
+
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
+                                                        <div>
+                                                            <div className="flex justify-between items-center mb-1">
+                                                                <label className="text-slate-600">總抽水流量 Q (L/min)</label>
+                                                                {requiredWater.sumFlowLpm > 0 && (
+                                                                    <button onClick={() => updateSys({ ugTotalFlowLpm: Math.round(requiredWater.sumFlowLpm) })} className="text-[10px] text-blue-700 underline hover:text-blue-900">
+                                                                        帶入需求總流量 ({Math.round(requiredWater.sumFlowLpm)})
+                                                                    </button>
+                                                                )}
+                                                            </div>
+                                                            <input type="number" step="100" value={sys.ugTotalFlowLpm ?? 1150} onChange={e => updateSys({ ugTotalFlowLpm: e.target.value })} className="w-full p-1.5 border rounded bg-white font-mono text-sm" />
+                                                        </div>
+                                                        <div>
+                                                            <div className="flex justify-between items-center mb-1">
+                                                                <label className="text-slate-600">每級採計水位差 (m)</label>
+                                                                <label className="flex items-center gap-1 text-[10px] text-blue-700 cursor-pointer"><input type="checkbox" checked={sys.ugDeltaHAuto !== false} onChange={e => updateSys({ ugDeltaHAuto: e.target.checked, ugDeltaHCustomM: ugCalc.deltaHAutoM })} /> 自動進位cm</label>
+                                                            </div>
+                                                            <input type="number" step="0.01" disabled={sys.ugDeltaHAuto !== false} value={sys.ugDeltaHAuto !== false ? ugCalc.deltaHAutoM : (sys.ugDeltaHCustomM ?? 0.01)} onChange={e => updateSys({ ugDeltaHCustomM: e.target.value })}
+                                                                className={`w-full p-1.5 border rounded font-mono text-sm font-bold ${sys.ugDeltaHAuto !== false ? 'bg-slate-100 text-blue-700' : 'bg-white text-blue-700'}`} />
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="bg-white p-2.5 rounded-lg border border-blue-100 font-mono text-[11px] text-slate-700 space-y-0.5">
+                                                        <div>A = {ugCalc.connDesc} = <strong>{ugCalc.connAreaM2.toFixed(4)} m²</strong> ｜ Q = <strong>{ugCalc.qM3s.toFixed(4)} m³/s</strong></div>
+                                                        <div>精算水位差 H = ({ugCalc.qM3s.toFixed(4)} ÷ (3.32 × {ugCalc.connAreaM2.toFixed(3)}))² = <strong>{ugCalc.deltaHRawM.toFixed(4)} m</strong> → 每級扣減 <strong className="text-blue-700">{ugCalc.deltaHUsedM.toFixed(2)} m</strong></div>
+                                                    </div>
+                                                </div>
+
+                                                {/* 右側：水位差階梯剖面圖 */}
+                                                <div className="lg:col-span-6 flex items-center justify-center bg-slate-50 rounded-xl p-3 border">
+                                                    <RaftTankCadDiagram calc={ugCalc} />
                                                 </div>
                                             </div>
+
+                                            {/* C. 筏基各格面積 × 遞減有效水深明細表 */}
+                                            <div className="space-y-2">
+                                                <div className="flex flex-wrap justify-between items-center gap-2">
+                                                    <span className="text-sm font-bold text-slate-700">筏基各格有效水量明細表 (第 1 格基準有效深 = <span className="font-mono text-blue-700">{ugCalc.mainBaseEffM.toFixed(2)} m</span>)</span>
+                                                    <div className="flex gap-1.5 text-xs">
+                                                        <button onClick={() => updateSys(s => {
+                                                            const cur = s.ugRaftCells || [];
+                                                            const nid = cur.length ? Math.max(...cur.map(x => x.id)) + 1 : 1;
+                                                            const lastStep = cur.length ? Number(cur[cur.length - 1].step) || 0 : -1;
+                                                            return { ugRaftCells: [...cur, { id: nid, name: `槽${nid}`, area: 20, step: lastStep + 1, customDepthCm: '' }] };
+                                                        })} className="flex items-center gap-1 px-2.5 py-1 bg-blue-600 text-white rounded font-medium hover:bg-blue-700">
+                                                            <Plus className="w-3.5 h-3.5" /> 新增一格
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div className="overflow-x-auto border rounded-lg max-h-[360px] overflow-y-auto">
+                                                    <table className="w-full text-xs sm:text-sm text-left">
+                                                        <thead className="bg-slate-100 text-slate-600 sticky top-0 z-10">
+                                                            <tr>
+                                                                <th className="p-2 w-28">格號 / 名稱</th>
+                                                                <th className="p-2 w-24">面積 (m²)</th>
+                                                                <th className="p-2 w-24">連通階數 k</th>
+                                                                <th className="p-2 w-28">獨立池深(選填cm)</th>
+                                                                <th className="p-2 text-right">本格有效深 (m)</th>
+                                                                <th className="p-2 text-right">本格有效水量 (T)</th>
+                                                                <th className="p-2 w-8"></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody className="divide-y divide-gray-100">
+                                                            {ugCalc.raftRows.map(row => (
+                                                                <tr key={row.id} className={`hover:bg-slate-50 ${row.step === 0 ? 'bg-blue-50/40' : ''}`}>
+                                                                    <td className="p-1.5">
+                                                                        <input type="text" value={row.name} onChange={e => updateSys(s => ({ ugRaftCells: s.ugRaftCells.map(c => c.id === row.id ? { ...c, name: e.target.value } : c) }))}
+                                                                            className="w-full p-1 border rounded text-xs font-medium" />
+                                                                    </td>
+                                                                    <td className="p-1.5">
+                                                                        <input type="number" step="0.01" min="0" value={row.area} onChange={e => updateSys(s => ({ ugRaftCells: s.ugRaftCells.map(c => c.id === row.id ? { ...c, area: e.target.value } : c) }))}
+                                                                            className="w-full p-1 border rounded font-mono text-xs" />
+                                                                    </td>
+                                                                    <td className="p-1.5">
+                                                                        <input type="number" min="0" max="20" value={row.step} onChange={e => updateSys(s => ({ ugRaftCells: s.ugRaftCells.map(c => c.id === row.id ? { ...c, step: Number(e.target.value) } : c) }))}
+                                                                            className="w-full p-1 border rounded font-mono text-xs text-center" />
+                                                                    </td>
+                                                                    <td className="p-1.5">
+                                                                        <input type="number" step="5" value={row.customDepthCm} placeholder={`同主槽 ${ugCalc.depthCm}`} onChange={e => updateSys(s => ({ ugRaftCells: s.ugRaftCells.map(c => c.id === row.id ? { ...c, customDepthCm: e.target.value } : c) }))}
+                                                                            className="w-full p-1 border rounded font-mono text-xs" />
+                                                                    </td>
+                                                                    <td className={`p-1.5 text-right font-mono font-semibold ${row.effHM <= 0 ? 'text-red-600' : 'text-slate-700'}`}>
+                                                                        {row.effHM.toFixed(2)} m
+                                                                    </td>
+                                                                    <td className="p-1.5 text-right font-mono font-bold text-blue-700">
+                                                                        {row.volT.toFixed(2)} T
+                                                                    </td>
+                                                                    <td className="p-1.5 text-center">
+                                                                        <button onClick={() => updateSys(s => ({ ugRaftCells: s.ugRaftCells.length > 1 ? s.ugRaftCells.filter(c => c.id !== row.id) : s.ugRaftCells }))} className="text-slate-400 hover:text-red-500">
+                                                                            <Trash2 className="w-3.5 h-3.5" />
+                                                                        </button>
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                        <tfoot className="bg-blue-50 font-bold text-blue-900">
+                                                            <tr>
+                                                                <td className="p-2">合計 ({ugCalc.raftRows.length} 格)</td>
+                                                                <td className="p-2 font-mono">{ugCalc.totalArea.toFixed(2)} m²</td>
+                                                                <td colSpan={3} className="p-2 text-right text-xs font-normal text-slate-600">總儲水(扣上方) {ugCalc.grossVol.toFixed(1)} T ｜ 採計整數 {Math.floor(ugCalc.effVol)} T</td>
+                                                                <td className="p-2 text-right font-mono text-base">{ugCalc.effVol.toFixed(2)} T</td>
+                                                                <td></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            {/* D. 筏基結果摘要卡片 */}
                                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                                 <div className="bg-blue-600 text-white p-3 rounded-lg">
-                                                    <div className="text-[11px] text-blue-100">消防有效水量</div>
-                                                    <div className="font-mono font-bold text-xl">{ugCalc.effVol.toFixed(2)} m³</div>
-                                                    <div className="text-[11px] text-blue-100">有效深 {ugCalc.fireEffH.toFixed(2)}m</div>
+                                                    <div className="text-[11px] text-blue-100">筏基有效水量合計</div>
+                                                    <div className="font-mono font-bold text-xl">{ugCalc.effVol.toFixed(2)} T</div>
+                                                    <div className="text-[11px] text-blue-100">保守採計 {Math.floor(ugCalc.effVol)} T</div>
+                                                </div>
+                                                <div className="bg-slate-50 p-3 rounded-lg border">
+                                                    <div className="text-[11px] text-slate-500">消防水池總水量 (扣上方)</div>
+                                                    <div className="font-mono font-bold text-xl text-slate-700">{ugCalc.grossVol.toFixed(1)} T</div>
+                                                    <div className="text-[11px] text-slate-400">總面積 {ugCalc.totalArea.toFixed(2)} m²</div>
                                                 </div>
                                                 <div className={`p-3 rounded-lg border ${ugCalc.runtimeMin >= 20 ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`}>
                                                     <div className="text-[11px] text-slate-600">可維持 Q₀ 放水</div>
@@ -2088,25 +2814,98 @@
                                                     <div className="font-mono font-bold text-xl text-slate-800">{ugCalc.intakePorts} 個</div>
                                                     <div className="text-[11px] text-slate-400">100A 陽式螺牙 (高0.5~1m)</div>
                                                 </div>
-                                                <div className="bg-slate-50 p-3 rounded-lg border">
-                                                    <div className="text-[11px] text-slate-500">總容積 (L×W×H)</div>
-                                                    <div className="font-mono font-bold text-xl text-slate-700">{ugCalc.grossVol.toFixed(1)} m³</div>
-                                                    {sys.ugShared && <div className="text-[11px] text-sky-600">生活區 {ugCalc.domVol.toFixed(1)}m³</div>}
-                                                </div>
                                             </div>
                                         </div>
-                                        <div className="flex items-center justify-center bg-slate-50 rounded-xl p-3 border">
-                                            <TankCrossSection idKey="ug" title="地下水池" shape="rect" totalH={sys.ugH} topDead={sys.ugTopDead} botDead={ugCalc.botD} domH={ugCalc.domH} over45m={ugCalc.over45m} cut45H={ugCalc.cut45H} />
+                                    ) : (
+                                        /* 單槽矩形水池模式 (含 1.65D 防渦流選配) */
+                                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                                            <div className="lg:col-span-2 space-y-4">
+                                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                                    <div><label className="text-xs text-gray-500 block mb-1">內淨長 L (m)</label><input type="number" step="0.1" value={sys.ugL} onChange={e => updateSys({ ugL: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
+                                                    <div><label className="text-xs text-gray-500 block mb-1">內淨寬 W (m)</label><input type="number" step="0.1" value={sys.ugW} onChange={e => updateSys({ ugW: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
+                                                    <div><label className="text-xs text-gray-500 block mb-1">內淨總高 H (m)</label><input type="number" step="0.1" value={sys.ugH} onChange={e => updateSys({ ugH: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
+                                                    <div><label className="text-xs text-gray-500 block mb-1">座數 / 槽數</label><input type="number" min="1" value={sys.ugCount} onChange={e => updateSys({ ugCount: e.target.value })} className="w-full p-2 border rounded-lg text-sm font-mono" /></div>
+                                                </div>
+                                                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-lg border text-xs">
+                                                    <div>
+                                                        <label className="text-gray-600 font-medium block mb-1">上方無效 (m)</label>
+                                                        <input type="number" step="0.05" value={sys.ugTopDead} onChange={e => updateSys({ ugTopDead: e.target.value })} className="w-full p-1.5 border rounded bg-white text-sm font-mono" />
+                                                    </div>
+                                                    <div>
+                                                        <div className="flex justify-between items-center mb-1">
+                                                            <label className="text-gray-600 font-medium">1.65D 防渦流</label>
+                                                            <input type="checkbox" checked={!!sys.ugUseVortexSingle} onChange={e => updateSys({ ugUseVortexSingle: e.target.checked })} title="是否扣減1.65D" />
+                                                        </div>
+                                                        <div className="flex gap-1">
+                                                            <select disabled={!sys.ugUseVortexSingle} value={sys.ugSuctionPipe || '150A'} onChange={e => updateSys({ ugSuctionPipe: e.target.value })} className="w-16 p-1 border rounded bg-white text-xs">
+                                                                {['100A', '150A', '200A', '250A', '300A'].map(s => <option key={s} value={s}>{s}</option>)}
+                                                            </select>
+                                                            <input type="number" step="1" disabled={!sys.ugUseVortexSingle} value={ugCalc.vortexCm} onChange={e => updateSys({ ugVortexAuto: false, ugVortexCm: e.target.value })} className="w-full p-1 border rounded bg-white font-mono text-xs" title="單位 cm" />
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <div className="flex justify-between items-center mb-1">
+                                                            <label className="text-gray-600 font-medium">底部死水 (m)</label>
+                                                            <label className="flex items-center gap-0.5 text-[10px] text-blue-600 cursor-pointer"><input type="checkbox" checked={sys.ugHasSump} onChange={e => updateSys({ ugHasSump: e.target.checked })} /> 集水坑</label>
+                                                        </div>
+                                                        <input type="number" step="0.05" value={sys.ugHasSump ? 0 : sys.ugBotDead} disabled={sys.ugHasSump} onChange={e => updateSys({ ugBotDead: e.target.value })} className={`w-full p-1.5 border rounded text-sm font-mono ${sys.ugHasSump ? 'bg-gray-100 text-gray-400' : 'bg-white'}`} />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-gray-600 font-medium block mb-1">柱體扣除 (m³)</label>
+                                                        <input type="number" step="0.1" value={sys.ugDeductVol} onChange={e => updateSys({ ugDeductVol: e.target.value })} className="w-full p-1.5 border rounded bg-white text-sm font-mono" />
+                                                    </div>
+                                                </div>
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                                    <div className="border rounded-lg p-3 space-y-1.5">
+                                                        <label className="flex items-center gap-2 font-medium cursor-pointer"><input type="checkbox" checked={sys.ugShared} onChange={e => updateSys({ ugShared: e.target.checked })} /> 與生活用水合用蓄水池</label>
+                                                        {sys.ugShared && <div className="flex items-center gap-2"><span>上方生活區高度:</span><input type="number" step="0.1" value={sys.ugDomH} onChange={e => updateSys({ ugDomH: e.target.value })} className="w-20 p-1 border rounded font-mono" /><span>m</span></div>}
+                                                    </div>
+                                                    <div className="border rounded-lg p-3 space-y-1.5">
+                                                        <label className="flex items-center gap-2 font-medium cursor-pointer"><input type="checkbox" checked={sys.ugCheck45m} onChange={e => updateSys({ ugCheck45m: e.target.checked })} /> 檢核第185條地面下 4.5m</label>
+                                                        {sys.ugCheck45m && (
+                                                            <div className="flex flex-wrap items-center gap-2">
+                                                                <span>覆土深:</span><input type="number" step="0.1" value={sys.ugCoverDepth} onChange={e => updateSys({ ugCoverDepth: e.target.value })} className="w-16 p-1 border rounded font-mono" /><span>m</span>
+                                                                <label className="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked={sys.ugMechSuction} onChange={e => updateSys({ ugMechSuction: e.target.checked })} /> 機械引水</label>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                                    <div className="bg-blue-600 text-white p-3 rounded-lg">
+                                                        <div className="text-[11px] text-blue-100">消防有效水量</div>
+                                                        <div className="font-mono font-bold text-xl">{ugCalc.effVol.toFixed(1)} T</div>
+                                                        <div className="text-[11px] text-blue-100">有效深 {ugCalc.fireEffH.toFixed(2)}m</div>
+                                                    </div>
+                                                    <div className={`p-3 rounded-lg border ${ugCalc.runtimeMin >= 20 ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`}>
+                                                        <div className="text-[11px] text-slate-600">可維持 Q₀ 放水</div>
+                                                        <div className={`font-mono font-bold text-xl ${ugCalc.runtimeMin >= 20 ? 'text-green-700' : 'text-amber-700'}`}>{ugCalc.runtimeMin.toFixed(1)} 分</div>
+                                                        <div className="text-[11px] text-slate-500">以 {q0} L/min 計</div>
+                                                    </div>
+                                                    <div className="bg-slate-50 p-3 rounded-lg border">
+                                                        <div className="text-[11px] text-slate-500">第185條採水口數</div>
+                                                        <div className="font-mono font-bold text-xl text-slate-800">{ugCalc.intakePorts} 個</div>
+                                                        <div className="text-[11px] text-slate-400">100A 陽式螺牙</div>
+                                                    </div>
+                                                    <div className="bg-slate-50 p-3 rounded-lg border">
+                                                        <div className="text-[11px] text-slate-500">總容積 (L×W×H)</div>
+                                                        <div className="font-mono font-bold text-xl text-slate-700">{ugCalc.grossVol.toFixed(1)} m³</div>
+                                                        {sys.ugShared && <div className="text-[11px] text-sky-600">生活區 {ugCalc.domVol.toFixed(1)}m³</div>}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center justify-center bg-slate-50 rounded-xl p-3 border">
+                                                <TankCrossSection idKey="ug" title="地下水池" shape="rect" totalH={sys.ugH} topDead={sys.ugTopDead} botDead={ugCalc.botD} domH={ugCalc.domH} over45m={ugCalc.over45m} cut45H={ugCalc.cut45H} />
+                                            </div>
                                         </div>
-                                    </div>
+                                    )}
                                 </div>
 
-                                {/* 法定需求水量對照 */}
+                                {/* 法定需求水量對照 (升級支援：室內栓+室外栓+撒水+泡沫+第185條採水+其他 全案合計!) */}
                                 <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 space-y-4">
                                     <div className="flex flex-wrap justify-between items-center gap-2">
-                                        <h3 className="text-base font-bold text-gray-800 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-emerald-600" /> 法定需求水量檢核</h3>
+                                        <h3 className="text-base font-bold text-gray-800 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-emerald-600" /> 全案所需水源容量合計檢核</h3>
                                         <div className="flex gap-1 bg-slate-100 p-1 rounded-lg text-xs">
-                                            {[{ id: 'pump', l: '依銘牌 Q₀' }, { id: 'equipment', l: '滅火設備加總' }, { id: 'dedicated', l: '專用蓄水池(第185條)' }].map(m => (
+                                            {[{ id: 'equipment', l: '多系統水源合計表' }, { id: 'pump', l: '依銘牌 Q₀' }, { id: 'dedicated', l: '僅算採水(第185條)' }].map(m => (
                                                 <button key={m.id} onClick={() => updateSys({ reqMode: m.id })} className={`px-2.5 py-1 rounded-md font-medium ${sys.reqMode === m.id ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600'}`}>{m.l}</button>
                                             ))}
                                         </div>
@@ -2121,28 +2920,58 @@
                                             </div>
                                         )}
                                         {sys.reqMode === 'equipment' && (
-                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
                                                 <div className="bg-white p-2.5 rounded border space-y-1.5">
                                                     <label className="flex items-center gap-1.5 font-bold cursor-pointer"><input type="checkbox" checked={sys.useHydrant} onChange={e => updateSys({ useHydrant: e.target.checked })} /> 室內消防栓 (20分)</label>
                                                     {sys.useHydrant && (
-                                                        <div className="flex gap-1.5">
-                                                            <select value={sys.hydrantType} onChange={e => updateSys({ hydrantType: e.target.value })} className="flex-1 p-1 border rounded bg-white"><option value="1">第一種(130)</option><option value="2_60">第二種(60)</option><option value="2_80">第二種新(80)</option></select>
-                                                            <input type="number" min="1" max="10" value={sys.hydrantCount} onChange={e => updateSys({ hydrantCount: e.target.value })} className="w-12 p-1 border rounded text-center" /><span>支</span>
+                                                        <div className="flex gap-1 items-center">
+                                                            <select value={sys.hydrantType} onChange={e => updateSys({ hydrantType: e.target.value })} className="flex-1 p-1 border rounded bg-white">
+                                                                <option value="1">第一種(130)</option><option value="1_150">第一種設計(150)</option><option value="2_60">第二種(60)</option><option value="2_80">第二種新(80)</option>
+                                                            </select>
+                                                            <input type="number" min="1" max="10" value={sys.hydrantCount} onChange={e => updateSys({ hydrantCount: e.target.value })} className="w-12 p-1 border rounded text-center font-mono" /><span>支</span>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <div className="bg-white p-2.5 rounded border space-y-1.5">
+                                                    <label className="flex items-center gap-1.5 font-bold cursor-pointer"><input type="checkbox" checked={!!sys.useOutdoorHydrant} onChange={e => updateSys({ useOutdoorHydrant: e.target.checked })} /> 室外消防栓 (30分)</label>
+                                                    {sys.useOutdoorHydrant && (
+                                                        <div className="flex gap-1 items-center">
+                                                            <select value={sys.outdoorFlow || 400} onChange={e => updateSys({ outdoorFlow: Number(e.target.value) })} className="flex-1 p-1 border rounded bg-white">
+                                                                <option value={350}>法規(350)</option><option value={400}>設計(400)</option>
+                                                            </select>
+                                                            <input type="number" min="1" max="4" value={sys.outdoorCount || 2} onChange={e => updateSys({ outdoorCount: e.target.value })} className="w-12 p-1 border rounded text-center font-mono" /><span>支</span>
                                                         </div>
                                                     )}
                                                 </div>
                                                 <div className="bg-white p-2.5 rounded border space-y-1.5">
                                                     <label className="flex items-center gap-1.5 font-bold cursor-pointer"><input type="checkbox" checked={sys.useSprinkler} onChange={e => updateSys({ useSprinkler: e.target.checked })} /> 自動撒水 (20分)</label>
                                                     {sys.useSprinkler && (
-                                                        <div className="flex gap-1.5">
-                                                            <select value={sys.sprinklerFlow} onChange={e => updateSys({ sprinklerFlow: Number(e.target.value) })} className="flex-1 p-1 border rounded bg-white"><option value={80}>一般(80)</option><option value={114}>高架(114)</option></select>
-                                                            <input type="number" min="1" max="60" value={sys.sprinklerCount} onChange={e => updateSys({ sprinklerCount: e.target.value })} className="w-14 p-1 border rounded text-center" /><span>顆</span>
+                                                        <div className="flex gap-1 items-center">
+                                                            <select value={sys.sprinklerFlow} onChange={e => updateSys({ sprinklerFlow: Number(e.target.value) })} className="flex-1 p-1 border rounded bg-white">
+                                                                <option value={80}>一般(80)</option><option value={90}>設計(90)</option><option value={114}>高架(114)</option>
+                                                            </select>
+                                                            <input type="number" min="1" max="60" value={sys.sprinklerCount} onChange={e => updateSys({ sprinklerCount: e.target.value })} className="w-14 p-1 border rounded text-center font-mono" /><span>顆</span>
                                                         </div>
                                                     )}
                                                 </div>
                                                 <div className="bg-white p-2.5 rounded border space-y-1.5">
                                                     <label className="flex items-center gap-1.5 font-bold cursor-pointer"><input type="checkbox" checked={sys.useFoamInReq} onChange={e => updateSys({ useFoamInReq: e.target.checked })} /> 併計泡沫純水量</label>
-                                                    <div className="text-slate-500">連動「泡沫滅火」分頁：<strong>{(foamCalc.pureWaterL / 1000).toFixed(2)} m³</strong></div>
+                                                    <div className="text-slate-500">連動泡沫分頁：<strong>{(foamCalc.pureWaterL / 1000).toFixed(2)} T</strong></div>
+                                                </div>
+                                                <div className="bg-white p-2.5 rounded border space-y-1.5">
+                                                    <label className="flex items-center gap-1.5 font-bold cursor-pointer"><input type="checkbox" checked={!!sys.useDedicatedInReq} onChange={e => updateSys({ useDedicatedInReq: e.target.checked })} /> 併計第185條採水池</label>
+                                                    {sys.useDedicatedInReq && (
+                                                        <div className="flex gap-1 items-center">
+                                                            <select value={sys.dedicatedType} onChange={e => updateSys({ dedicatedType: e.target.value })} className="p-1 border rounded bg-white text-[11px]">
+                                                                <option value="general">/7500</option><option value="highrise">/12500</option>
+                                                            </select>
+                                                            <input type="number" step="500" value={sys.buildingArea} onChange={e => updateSys({ buildingArea: e.target.value })} className="w-full p-1 border rounded font-mono" /><span>m²</span>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <div className="bg-white p-2.5 rounded border space-y-1.5">
+                                                    <label className="font-bold block text-slate-700">其他設備 / 水霧 / 預留 (T)</label>
+                                                    <input type="number" step="1" min="0" value={sys.otherWaterT || 0} onChange={e => updateSys({ otherWaterT: e.target.value })} className="w-full p-1 border rounded font-mono" />
                                                 </div>
                                             </div>
                                         )}
@@ -2160,33 +2989,33 @@
                                         <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                                             <div>
                                                 <div className="text-xs text-slate-600">{requiredWater.desc}</div>
-                                                <div className="text-sm font-bold">需求 <span className="font-mono">{requiredWater.volM3.toFixed(2)} m³</span> vs 實算 <span className="font-mono">{ugCalc.effVol.toFixed(2)} m³</span></div>
+                                                <div className="text-sm font-bold">所需水源 <span className="font-mono">{requiredWater.volM3.toFixed(2)} T</span> vs 實算有效水量 <span className="font-mono">{ugCalc.effVol.toFixed(2)} T</span></div>
                                             </div>
                                             <span className={`px-3 py-1 rounded-full text-xs font-bold text-white ${isTankSufficient ? 'bg-green-600' : 'bg-red-600'}`}>
-                                                {isTankSufficient ? `合格 (餘裕 +${(ugCalc.effVol - requiredWater.volM3).toFixed(2)} m³)` : `不足 (尚缺 ${(requiredWater.volM3 - ugCalc.effVol).toFixed(2)} m³)`}
+                                                {isTankSufficient ? `OK 合格 (餘裕 +${(ugCalc.effVol - requiredWater.volM3).toFixed(2)} T)` : `NG 水量不足 (尚缺 ${(requiredWater.volM3 - ugCalc.effVol).toFixed(2)} T)`}
                                             </span>
                                         </div>
                                         <div className="w-full h-2 bg-white rounded-full overflow-hidden"><div className={`h-full ${isTankSufficient ? 'bg-green-500' : 'bg-red-500'}`} style={{ width: `${Math.min(100, tankRatioPct)}%` }} /></div>
                                     </div>
                                 </div>
 
-                                {/* 屋頂消防水塔 (台灣消防圖審 AutoCAD 標準格式) */}
+                                {/* 屋頂消防水塔 / RC 水箱 / 中繼水箱 (台灣消防圖審完整版) */}
                                 <div className="bg-white rounded-xl shadow-sm p-5 border border-gray-100 space-y-4">
                                     <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
                                         <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
                                             <Building className="w-5 h-5 text-cyan-600" />
-                                            屋頂消防水塔 / 水箱容量檢討 (圖審 1.65D 標準算法)
+                                            屋頂水塔 / RC 水箱 / 中繼水箱 — 圖審容量檢討
                                         </h3>
                                         <div className="flex flex-wrap items-center gap-2 text-xs">
                                             <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
-                                                <button onClick={() => updateSys({ roofShape: 'cylinder' })} className={`px-2.5 py-1 rounded ${(sys.roofShape || 'cylinder') === 'cylinder' ? 'bg-white text-cyan-700 font-bold shadow-sm' : 'text-slate-600'}`}>圓柱形水塔</button>
-                                                <button onClick={() => updateSys({ roofShape: 'rect' })} className={`px-2.5 py-1 rounded ${sys.roofShape === 'rect' ? 'bg-white text-cyan-700 font-bold shadow-sm' : 'text-slate-600'}`}>矩形水箱</button>
+                                                <button onClick={() => updateSys({ roofShape: 'cylinder' })} className={`px-2.5 py-1 rounded ${roofCalc.shape === 'cylinder' ? 'bg-white text-cyan-700 font-bold shadow-sm' : 'text-slate-600'}`}>白鐵圓柱水塔</button>
+                                                <button onClick={() => updateSys({ roofShape: 'rect' })} className={`px-2.5 py-1 rounded ${roofCalc.shape === 'rect' ? 'bg-white text-cyan-700 font-bold shadow-sm' : 'text-slate-600'}`}>RC 矩形水箱</button>
                                             </div>
                                             <button
                                                 onClick={() => updateSys({ roofCadDark: !(sys.roofCadDark !== false) })}
                                                 className="px-2.5 py-1.5 rounded-lg border bg-slate-800 text-slate-100 hover:bg-slate-700 font-medium"
                                             >
-                                                {sys.roofCadDark !== false ? '切換白底圖面' : '切換 CAD 黑底'}
+                                                {sys.roofCadDark !== false ? '白底審查風格' : 'CAD 黑底風格'}
                                             </button>
                                             <button
                                                 onClick={() => { navigator.clipboard?.writeText(roofCalc.cadCopyText); showToast('已複製檢討算式，可直接貼入 AutoCAD！'); }}
@@ -2197,25 +3026,23 @@
                                         </div>
                                     </div>
 
-                                    {/* 常見市售不鏽鋼水塔規格快選 */}
-                                    {(sys.roofShape || 'cylinder') === 'cylinder' && (
-                                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                                            <span className="text-slate-500 font-medium mr-1">常見桶身快選：</span>
-                                            {ROOF_TANK_PRESETS.map(p => (
-                                                <button
-                                                    key={p.label}
-                                                    onClick={() => updateSys({ roofDCm: p.dCm, roofHCm: p.hCm })}
-                                                    className={`px-2 py-1 rounded border transition-colors ${roofCalc.dTankCm === p.dCm && roofCalc.hCm === p.hCm ? 'bg-cyan-50 border-cyan-400 text-cyan-800 font-bold' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}
-                                                >
-                                                    {p.label}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    )}
+                                    {/* 實務案例 / 常見規格快選 */}
+                                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                                        <span className="text-slate-500 font-medium mr-1">{roofCalc.shape === 'cylinder' ? '白鐵水塔快選：' : 'RC水箱範例快選：'}</span>
+                                        {(roofCalc.shape === 'cylinder' ? ROOF_TANK_PRESETS : RC_TANK_PRESETS).map(p => (
+                                            <button
+                                                key={p.label}
+                                                onClick={() => { updateSys(p.patch); showToast(`已套用範例：${p.label}`); }}
+                                                className="px-2 py-1 rounded border bg-white border-slate-200 text-slate-700 hover:bg-cyan-50 hover:border-cyan-400 transition-colors"
+                                            >
+                                                {p.label}
+                                            </button>
+                                        ))}
+                                    </div>
 
-                                    {/* 參數輸入列 (對齊 AutoCAD 單位 cm) */}
+                                    {/* 第一排：尺寸與出水管接法 */}
                                     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
-                                        {(sys.roofShape || 'cylinder') === 'cylinder' ? (
+                                        {roofCalc.shape === 'cylinder' ? (
                                             <div>
                                                 <label className="text-gray-500 block mb-1">水塔直徑 (cm)</label>
                                                 <input type="number" step="1" value={sys.roofDCm ?? 123} onChange={e => updateSys({ roofDCm: e.target.value })} className="w-full p-2 border rounded-lg font-mono text-sm" />
@@ -2223,51 +3050,39 @@
                                         ) : (
                                             <>
                                                 <div>
-                                                    <label className="text-gray-500 block mb-1">內淨長 L (cm)</label>
-                                                    <input type="number" step="1" value={sys.roofLCm ?? 150} onChange={e => updateSys({ roofLCm: e.target.value })} className="w-full p-2 border rounded-lg font-mono text-sm" />
+                                                    <label className="text-gray-500 block mb-1">水箱淨長 L (cm)</label>
+                                                    <input type="number" step="5" value={sys.roofLCm ?? 160} onChange={e => updateSys({ roofLCm: e.target.value })} className="w-full p-2 border rounded-lg font-mono text-sm" />
                                                 </div>
                                                 <div>
-                                                    <label className="text-gray-500 block mb-1">內淨寬 W (cm)</label>
-                                                    <input type="number" step="1" value={sys.roofWCm ?? 120} onChange={e => updateSys({ roofWCm: e.target.value })} className="w-full p-2 border rounded-lg font-mono text-sm" />
+                                                    <label className="text-gray-500 block mb-1">水箱淨寬 W (cm)</label>
+                                                    <input type="number" step="5" value={sys.roofWCm ?? 130} onChange={e => updateSys({ roofWCm: e.target.value })} className="w-full p-2 border rounded-lg font-mono text-sm" />
                                                 </div>
                                             </>
                                         )}
                                         <div>
-                                            <label className="text-gray-500 block mb-1">桶身總高 H (cm)</label>
+                                            <label className="text-gray-500 block mb-1">水箱淨高 H (cm)</label>
                                             <input type="number" step="1" value={sys.roofHCm ?? 180} onChange={e => updateSys({ roofHCm: e.target.value })} className="w-full p-2 border rounded-lg font-mono text-sm" />
                                         </div>
                                         <div>
-                                            <div className="flex justify-between items-center mb-1">
-                                                <label className="text-gray-500">上方無效(cm)</label>
-                                                <label className="flex items-center gap-1 text-[10px] text-cyan-700 cursor-pointer">
-                                                    <input type="checkbox" checked={sys.roofAutoTop20 !== false} onChange={e => updateSys({ roofAutoTop20: e.target.checked, roofTopCustomCm: roofCalc.topCm })} /> 20%
-                                                </label>
-                                            </div>
-                                            <input type="number" step="1" disabled={sys.roofAutoTop20 !== false} value={sys.roofAutoTop20 !== false ? roofCalc.topCm : (sys.roofTopCustomCm ?? 36)} onChange={e => updateSys({ roofTopCustomCm: e.target.value })}
-                                                className={`w-full p-2 border rounded-lg font-mono text-sm ${sys.roofAutoTop20 !== false ? 'bg-slate-100 text-slate-500' : 'bg-white'}`} />
-                                        </div>
-                                        <div>
-                                            <label className="text-gray-500 block mb-1">出水管徑 D (cm)</label>
+                                            <label className="text-gray-500 block mb-1">上方無效高模式</label>
                                             <div className="flex gap-1">
-                                                <select value={sys.roofOutletPipe || '65A'} onChange={e => {
-                                                    const sp = PIPE_SPECS.find(p => p.nom === e.target.value);
-                                                    const dispOD = sp ? Number((Math.ceil(sp.odCm * 10) / 10).toFixed(1)) : 7.7;
-                                                    updateSys({ roofOutletPipe: e.target.value, roofPipeODCm: dispOD });
-                                                }} className="w-16 p-1.5 border rounded-lg bg-white text-xs">
-                                                    {PIPE_SPECS.slice(2, 9).map(p => <option key={p.nom} value={p.nom}>{p.nom}</option>)}
+                                                <select value={roofCalc.topMode} onChange={e => updateSys({ roofTopMode: e.target.value })} className="w-full p-2 border rounded-lg bg-white text-xs">
+                                                    <option value="20cm">固定 20cm</option>
+                                                    <option value="20pct">總高 20%</option>
+                                                    <option value="zero">0cm (滿水起算)</option>
+                                                    <option value="custom">自訂 cm</option>
                                                 </select>
-                                                <input type="number" step="0.1" value={sys.roofPipeODCm ?? 7.7} onChange={e => updateSys({ roofPipeODCm: e.target.value })} className="w-full p-1.5 border rounded-lg font-mono text-sm" />
+                                                {roofCalc.topMode === 'custom' && (
+                                                    <input type="number" step="1" value={sys.roofTopCustomCm ?? 20} onChange={e => updateSys({ roofTopCustomCm: e.target.value })} className="w-16 p-1.5 border rounded-lg font-mono text-xs" />
+                                                )}
                                             </div>
                                         </div>
                                         <div>
-                                            <div className="flex justify-between items-center mb-1">
-                                                <label className="text-gray-500">1.65D 防渦流</label>
-                                                <label className="flex items-center gap-1 text-[10px] text-cyan-700 cursor-pointer">
-                                                    <input type="checkbox" checked={sys.roofVortexAuto !== false} onChange={e => updateSys({ roofVortexAuto: e.target.checked, roofVortexCustomCm: roofCalc.vortexCm })} /> 自動
-                                                </label>
-                                            </div>
-                                            <input type="number" step="0.1" disabled={sys.roofVortexAuto !== false} value={sys.roofVortexAuto !== false ? roofCalc.vortexCm : (sys.roofVortexCustomCm ?? 12.6)} onChange={e => updateSys({ roofVortexCustomCm: e.target.value })}
-                                                className={`w-full p-2 border rounded-lg font-mono text-sm ${sys.roofVortexAuto !== false ? 'bg-slate-100 text-slate-500' : 'bg-white'}`} />
+                                            <label className="text-gray-500 block mb-1">出水管接法</label>
+                                            <select value={roofCalc.outletType} onChange={e => updateSys({ roofOutletType: e.target.value })} className="w-full p-2 border rounded-lg bg-white text-xs font-medium text-cyan-800 border-cyan-200 bg-cyan-50/40">
+                                                <option value="side">側壁水平 (扣 1D)</option>
+                                                <option value="bottom">池底立管 (免扣 1D)</option>
+                                            </select>
                                         </div>
                                         <div>
                                             <label className="text-gray-500 block mb-1">底部死水 (cm)</label>
@@ -2275,98 +3090,175 @@
                                         </div>
                                     </div>
 
-                                    {/* 應設容量勾選項目 (取大值) & 進階選項 */}
-                                    <div className="bg-slate-50 p-3 rounded-lg border flex flex-wrap items-center justify-between gap-3 text-xs">
-                                        <div className="flex flex-wrap items-center gap-2">
-                                            <span className="font-bold text-slate-700">應設容量勾選 (取大值)：</span>
-                                            {ROOF_REQ_OPTIONS.map(opt => {
-                                                const checked = !!(sys.roofReqItems || { hydrant1: true, sprinkler: true, waterMist: true })[opt.key];
-                                                return (
-                                                    <label key={opt.key} className={`flex items-center gap-1 px-2 py-1 rounded border cursor-pointer transition-colors ${checked ? 'bg-cyan-600 text-white border-cyan-600 font-semibold' : 'bg-white text-slate-600 border-slate-200'}`}>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="hidden"
-                                                            checked={checked}
-                                                            onChange={() => {
-                                                                const cur = sys.roofReqItems || { hydrant1: true, sprinkler: true, waterMist: true };
-                                                                updateSys({ roofReqItems: { ...cur, [opt.key]: !cur[opt.key] } });
-                                                            }}
-                                                        />
-                                                        {opt.label} ({opt.tons}T)
-                                                    </label>
-                                                );
-                                            })}
+                                    {/* 第二排：出水管徑 D 取值基準與防渦流 1.65D */}
+                                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 bg-slate-50 p-3 rounded-lg border text-xs items-end">
+                                        <div>
+                                            <label className="text-gray-600 block mb-1 font-medium">消防出水管口徑</label>
+                                            <select value={roofCalc.outletPipeNom} onChange={e => updateSys({ roofOutletPipe: e.target.value })} className="w-full p-1.5 border rounded bg-white text-xs font-mono">
+                                                {PIPE_SPECS.slice(2, 10).map(p => <option key={p.nom} value={p.nom}>{p.nom} ({p.inch})</option>)}
+                                            </select>
                                         </div>
-                                        <div className="flex flex-wrap items-center gap-3 text-slate-600">
-                                            <div className="flex items-center gap-1">
-                                                <span>座數:</span>
-                                                <input type="number" min="1" value={sys.roofCount} onChange={e => updateSys({ roofCount: e.target.value })} className="w-12 p-1 border rounded bg-white text-center font-mono" />
-                                            </div>
-                                            <div className="flex items-center gap-1">
-                                                <span>π:</span>
-                                                <select value={sys.roofPiMode || '3.14'} onChange={e => updateSys({ roofPiMode: e.target.value })} className="p-1 border rounded bg-white">
-                                                    <option value="3.14">3.14</option>
-                                                    <option value="math">3.1416</option>
+                                        <div className="sm:col-span-2">
+                                            <label className="text-gray-600 block mb-1 font-medium">管徑 D 取值基準</label>
+                                            <div className="flex gap-1">
+                                                <select value={roofCalc.pipeRefMode} onChange={e => updateSys({ roofPipeRefMode: e.target.value })} className="flex-1 p-1.5 border rounded bg-white text-xs">
+                                                    <option value="od">鋼管外徑 OD ({(PIPE_SPECS.find(p => p.nom === roofCalc.outletPipeNom) || PIPE_SPECS[4]).odCm}cm)</option>
+                                                    <option value="id">Sch40 內徑 ID ({((PIPE_SPECS.find(p => p.nom === roofCalc.outletPipeNom) || PIPE_SPECS[4]).idSch40 / 10).toFixed(2)}cm)</option>
+                                                    <option value="nom">標稱口徑 ({(PIPE_SPECS.find(p => p.nom === roofCalc.outletPipeNom) || PIPE_SPECS[4]).nomCm}cm)</option>
+                                                    <option value="custom">自訂 D (cm)</option>
                                                 </select>
+                                                {roofCalc.pipeRefMode === 'custom' && (
+                                                    <input type="number" step="0.1" value={sys.roofPipeCustomCm ?? 7.7} onChange={e => updateSys({ roofPipeCustomCm: e.target.value })} className="w-16 p-1.5 border rounded bg-white font-mono" />
+                                                )}
                                             </div>
-                                            <label className="flex items-center gap-1 cursor-pointer">
-                                                <input type="checkbox" checked={sys.roofShared} onChange={e => updateSys({ roofShared: e.target.checked })} />
-                                                生活共用
+                                        </div>
+                                        <div>
+                                            <div className="flex justify-between items-center mb-1">
+                                                <label className="text-gray-600 font-medium">1.65D 防渦流</label>
+                                                <label className="flex items-center gap-1 text-[10px] text-cyan-700 cursor-pointer">
+                                                    <input type="checkbox" checked={sys.roofVortexAuto !== false} onChange={e => updateSys({ roofVortexAuto: e.target.checked, roofVortexCustomCm: roofCalc.vortexCm })} /> 自動
+                                                </label>
+                                            </div>
+                                            <input type="number" step="0.1" disabled={sys.roofVortexAuto !== false} value={sys.roofVortexAuto !== false ? roofCalc.vortexCm : (sys.roofVortexCustomCm ?? 12.6)} onChange={e => updateSys({ roofVortexCustomCm: e.target.value })}
+                                                className={`w-full p-1.5 border rounded font-mono ${sys.roofVortexAuto !== false ? 'bg-slate-100 text-slate-500' : 'bg-white'}`} />
+                                        </div>
+                                        <div className="flex flex-col gap-1.5">
+                                            <label className="flex items-center gap-1.5 cursor-pointer text-slate-700 font-medium">
+                                                <input type="checkbox" checked={roofCalc.roundUpInt} onChange={e => updateSys({ roofRoundUpInt: e.target.checked })} />
+                                                D / 1.65D 進位整數cm
                                             </label>
-                                            {sys.roofShared && (
-                                                <div className="flex items-center gap-1">
-                                                    <span>生活高:</span>
-                                                    <input type="number" step="5" value={sys.roofDomHCm ?? 50} onChange={e => updateSys({ roofDomHCm: e.target.value })} className="w-14 p-1 border rounded bg-white font-mono" />
-                                                    <span>cm</span>
-                                                </div>
+                                            <label className="flex items-center gap-1.5 cursor-pointer text-slate-700">
+                                                <input type="checkbox" checked={sys.roofShared} onChange={e => updateSys({ roofShared: e.target.checked })} />
+                                                生活共用{sys.roofShared ? '：' : ''}
+                                                {sys.roofShared && <input type="number" step="5" value={sys.roofDomHCm ?? 50} onChange={e => updateSys({ roofDomHCm: e.target.value })} className="w-12 p-0.5 border rounded bg-white font-mono text-center" />}
+                                            </label>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <div className="flex items-center gap-1">
+                                                <span>座數</span>
+                                                <input type="number" min="1" value={sys.roofCount} onChange={e => updateSys({ roofCount: e.target.value })} className="w-11 p-1 border rounded bg-white text-center font-mono" />
+                                            </div>
+                                            <select value={sys.roofPiMode || '3.14'} onChange={e => updateSys({ roofPiMode: e.target.value })} className="p-1 border rounded bg-white" title="圓周率">
+                                                <option value="3.14">π=3.14</option>
+                                                <option value="math">3.1416</option>
+                                            </select>
+                                            <select value={roofCalc.calcSteps} onChange={e => updateSys({ roofCalcSteps: Number(e.target.value) })} className="p-1 border rounded bg-white" title="算式呈現步驟">
+                                                <option value={2}>2步式</option>
+                                                <option value={3}>3步(列面積)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    {/* 第三排：應設容量合併規則 (3 種台灣實務審查模式) */}
+                                    <div className="bg-slate-50 p-3 rounded-lg border space-y-2.5 text-xs">
+                                        <div className="flex flex-wrap items-center justify-between gap-2">
+                                            <span className="font-bold text-slate-700">應設容量檢討規則：</span>
+                                            <div className="flex flex-wrap gap-1 bg-white p-0.5 rounded-lg border">
+                                                {[
+                                                    { id: 'max_only',    l: '全部取大值' },
+                                                    { id: 'max_plus_sp', l: '滅火取大值 ＋ 連結0.5T外加' },
+                                                    { id: 'relay_sum',   l: '中繼水箱逐系統合計 (各2.5T)' },
+                                                ].map(r => (
+                                                    <button key={r.id} onClick={() => updateSys({ roofReqRule: r.id })}
+                                                        className={`px-2.5 py-1 rounded-md font-medium transition-colors ${roofCalc.reqRule === r.id ? 'bg-cyan-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+                                                        {r.l}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="text-slate-500">勾選本案設備：</span>
+                                            {roofCalc.reqRule === 'relay_sum' ? (
+                                                RELAY_REQ_OPTIONS.map(opt => {
+                                                    const cur = sys.roofRelayItems || { hydrant: true, sprinkler: true, standpipe: true, foam: false };
+                                                    const checked = !!cur[opt.key];
+                                                    return (
+                                                        <label key={opt.key} className={`px-2.5 py-1 rounded border cursor-pointer ${checked ? 'bg-cyan-600 text-white border-cyan-600 font-semibold' : 'bg-white text-slate-600 border-slate-200'}`}>
+                                                            <input type="checkbox" className="hidden" checked={checked} onChange={() => updateSys({ roofRelayItems: { ...cur, [opt.key]: !cur[opt.key] } })} />
+                                                            {opt.label} ({opt.tons}T)
+                                                        </label>
+                                                    );
+                                                })
+                                            ) : (
+                                                ROOF_REQ_OPTIONS.map(opt => {
+                                                    const cur = sys.roofReqItems || { hydrant1: true, sprinkler: true, waterMist: true };
+                                                    const checked = !!cur[opt.key];
+                                                    return (
+                                                        <label key={opt.key} className={`px-2.5 py-1 rounded border cursor-pointer ${checked ? 'bg-cyan-600 text-white border-cyan-600 font-semibold' : 'bg-white text-slate-600 border-slate-200'}`}>
+                                                            <input type="checkbox" className="hidden" checked={checked} onChange={() => updateSys({ roofReqItems: { ...cur, [opt.key]: !cur[opt.key] } })} />
+                                                            {opt.label} ({opt.tons}T)
+                                                        </label>
+                                                    );
+                                                })
                                             )}
                                         </div>
                                     </div>
 
-                                    {/* AutoCAD 圖審雙欄面板 (左：水塔標註圖｜右：容量檢討算式) */}
+                                    {/* AutoCAD / 圖審雙欄檢討面板 */}
                                     <div className={`rounded-xl border overflow-hidden grid grid-cols-1 lg:grid-cols-12 ${sys.roofCadDark !== false ? 'bg-[#18222b] border-slate-700 text-slate-100' : 'bg-white border-slate-300 text-slate-800'}`}>
-                                        {/* 左欄：AutoCAD 標註剖面圖 */}
-                                        <div className={`lg:col-span-5 p-3 flex items-center justify-center ${sys.roofCadDark !== false ? 'lg:border-r border-slate-600' : 'lg:border-r border-slate-200'}`}>
-                                            <RoofTankCadDiagram calc={roofCalc} shape={sys.roofShape || 'cylinder'} count={Math.max(1, Number(sys.roofCount) || 1)} dark={sys.roofCadDark !== false} />
+                                        {/* 左欄：AutoCAD / RC 標註詳圖 */}
+                                        <div className={`lg:col-span-6 p-3 flex items-center justify-center ${sys.roofCadDark !== false ? 'lg:border-r border-slate-600' : 'lg:border-r border-slate-200'}`}>
+                                            <RoofTankCadDiagram calc={roofCalc} shape={roofCalc.shape} count={Math.max(1, Number(sys.roofCount) || 1)} dark={sys.roofCadDark !== false} />
                                         </div>
 
                                         {/* 右欄：圖審標準檢討文字與算式 */}
-                                        <div className="lg:col-span-7 p-4 md:p-5 font-mono flex flex-col justify-between space-y-4">
+                                        <div className="lg:col-span-6 p-4 md:p-5 font-mono flex flex-col justify-between space-y-4">
                                             <div>
                                                 <div className={`text-sm md:text-base font-bold pb-1.5 border-b ${sys.roofCadDark !== false ? 'border-slate-500 text-slate-100' : 'border-slate-300 text-slate-800'}`}>
-                                                    屋頂水箱應設容量檢討：
+                                                    {roofCalc.reqRule === 'relay_sum' ? '中繼水箱所需水源計算：' : '屋頂水箱應設容量檢討：'}
                                                 </div>
-                                                <div className="mt-3 flex items-center gap-4">
-                                                    <div className="space-y-1 text-sm md:text-base min-w-[165px]">
-                                                        {roofCalc.selectedReqs.length > 0 ? roofCalc.selectedReqs.map(r => (
-                                                            <div key={r.key} className="flex justify-between gap-4">
-                                                                <span>{r.label}</span>
-                                                                <span>{r.tons}T</span>
-                                                            </div>
-                                                        )) : (
-                                                            <div className="text-xs opacity-60">請勾選上方設備項目</div>
-                                                        )}
+
+                                                {roofCalc.reqRule === 'relay_sum' ? (
+                                                    <div className="mt-3 text-sm md:text-base font-bold">
+                                                        {roofCalc.selectedReqs.map(r => `${r.tons}T(${r.label})`).join(' + ')} = <span className={sys.roofCadDark !== false ? 'text-cyan-300' : 'text-cyan-700'}>{roofCalc.requiredMaxT.toFixed(1)}T</span>
                                                     </div>
-                                                    {roofCalc.selectedReqs.length > 0 && (
-                                                        <div className={`flex items-center self-stretch pl-3 border-l-2 ${sys.roofCadDark !== false ? 'border-slate-400' : 'border-slate-400'}`}>
-                                                            <span className="text-sm md:text-base font-bold">
-                                                                — 取大值 <span className={sys.roofCadDark !== false ? 'text-cyan-300' : 'text-cyan-700'}>{roofCalc.requiredMaxT}T</span>
-                                                            </span>
+                                                ) : roofCalc.reqRule === 'max_plus_sp' ? (
+                                                    <div className="mt-3 space-y-1 text-sm max-w-[240px]">
+                                                        {roofCalc.selectedReqs.filter(r => !r.isStandpipe).map(r => (
+                                                            <div key={r.key} className="flex justify-between"><span>{r.tons.toFixed(1)}T ({r.label})</span></div>
+                                                        ))}
+                                                        <div className={`border-t pt-1 font-bold ${sys.roofCadDark !== false ? 'border-slate-500' : 'border-slate-400'}`}>
+                                                            {roofCalc.extMaxT.toFixed(1)}T (滅火取大值)
                                                         </div>
-                                                    )}
-                                                </div>
+                                                        {roofCalc.spAddT > 0 && <div>+ {roofCalc.spAddT.toFixed(1)}T (連結送水管)</div>}
+                                                        <div className={`border-t pt-1 font-bold text-base ${sys.roofCadDark !== false ? 'border-slate-500 text-cyan-300' : 'border-slate-400 text-cyan-700'}`}>
+                                                            = {roofCalc.requiredMaxT.toFixed(1)}T
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    <div className="mt-3 flex items-center gap-4">
+                                                        <div className="space-y-1 text-sm min-w-[155px]">
+                                                            {roofCalc.selectedReqs.map(r => (
+                                                                <div key={r.key} className="flex justify-between gap-4"><span>{r.label}</span><span>{r.tons}T</span></div>
+                                                            ))}
+                                                        </div>
+                                                        <div className={`flex items-center self-stretch pl-3 border-l-2 ${sys.roofCadDark !== false ? 'border-slate-400' : 'border-slate-400'}`}>
+                                                            <span className="text-sm font-bold">— 取大值 <span className={sys.roofCadDark !== false ? 'text-cyan-300' : 'text-cyan-700'}>{roofCalc.requiredMaxT}T</span></span>
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </div>
 
-                                            <div className="space-y-2.5 pt-2">
-                                                <div className="text-sm md:text-base font-bold">屋頂水箱容量檢討：</div>
-                                                <div className="text-xs sm:text-sm md:text-base leading-relaxed">
+                                            <div className="space-y-2 pt-2">
+                                                <div className="text-sm md:text-base font-bold">
+                                                    {roofCalc.reqRule === 'relay_sum' ? '中繼水箱有效水量檢討：' : '消防水箱容量檢討：'}
+                                                </div>
+                                                <div className="text-xs sm:text-sm leading-relaxed">
                                                     <div>(1) 消防水箱有效高度 =</div>
                                                     <div className={`pl-2 break-all ${sys.roofCadDark !== false ? 'text-cyan-300' : 'text-blue-700'}`}>
                                                         {roofCalc.heightFormula}
                                                     </div>
                                                 </div>
-                                                <div className="text-xs sm:text-sm md:text-base leading-relaxed">
-                                                    <div>(2) 消防水箱有效容量 =</div>
+                                                {roofCalc.calcSteps === 3 && (
+                                                    <div className="text-xs sm:text-sm leading-relaxed">
+                                                        <div>(2) 消防水箱有效面積 =</div>
+                                                        <div className={`pl-2 break-all ${sys.roofCadDark !== false ? 'text-cyan-300' : 'text-blue-700'}`}>
+                                                            {roofCalc.areaFormula}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                                <div className="text-xs sm:text-sm leading-relaxed">
+                                                    <div>({roofCalc.calcSteps === 3 ? '3' : '2'}) 消防水箱有效容量 =</div>
                                                     <div className="pl-2 break-all font-bold">
                                                         <span>{roofCalc.volFormula.replace(/\.\.\.(OK|NG)$/, '')}</span>
                                                         <span className={`ml-1 px-1.5 py-0.5 rounded ${roofCalc.isOk ? (sys.roofCadDark !== false ? 'bg-green-500/20 text-green-400' : 'bg-green-100 text-green-700') : (sys.roofCadDark !== false ? 'bg-red-500/20 text-red-400' : 'bg-red-100 text-red-700')}`}>
