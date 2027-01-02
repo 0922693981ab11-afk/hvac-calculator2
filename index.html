@@ -1182,6 +1182,16 @@
             // 泡沫還原現場碼表狀態
             const [swRunning, setSwRunning] = useState(false);
             const [swSec, setSwSec] = useState(0);
+            // 使用人數計數器狀態 (Vercount 雲端全站統計 + 本機離線備援)
+            const [visitStats, setVisitStats] = useState(() => {
+                let localCount = 1;
+                try {
+                    localCount = (Number(localStorage.getItem('fire_water_local_visits')) || 0) + 1;
+                    localStorage.setItem('fire_water_local_visits', String(localCount));
+                } catch (e) {}
+                const isLocalFile = typeof window !== 'undefined' && window.location.protocol === 'file:';
+                return { mode: isLocalFile ? 'local' : 'loading', uv: null, pv: null, localCount };
+            });
             const fileInputRef = useRef(null);
 
             useEffect(() => {
@@ -1200,13 +1210,53 @@
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(project)); } catch (e) {}
             }, [project]);
 
-            // 載入不蒜子計數器
+            // 載入 Vercount 全站使用人數計數器 (http/https 自動啟用；file:// 或離線自動回退本機統計)
             useEffect(() => {
+                if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+
+                // 建立隱藏的 Vercount DOM 節點供外部 script 寫入，再同步至 React state 以便跨分頁/Header/Footer 穩定顯示
+                const sink = document.createElement('div');
+                sink.style.display = 'none';
+                sink.innerHTML = '<span id="vercount_value_site_uv"></span><span id="vercount_value_site_pv"></span>';
+                document.body.appendChild(sink);
+
                 const script = document.createElement('script');
-                script.src = "//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js";
+                script.src = 'https://events.vercount.one/js';
                 script.async = true;
                 document.body.appendChild(script);
-                return () => { try { document.body.removeChild(script); } catch(e) {} };
+
+                let resolved = false;
+                const syncStats = () => {
+                    const uvText = document.getElementById('vercount_value_site_uv')?.textContent?.trim();
+                    const pvText = document.getElementById('vercount_value_site_pv')?.textContent?.trim();
+                    if ((uvText && /^\d+$/.test(uvText)) || (pvText && /^\d+$/.test(pvText))) {
+                        resolved = true;
+                        setVisitStats(prev => ({
+                            ...prev,
+                            mode: 'cloud',
+                            uv: uvText ? Number(uvText) : prev.uv,
+                            pv: pvText ? Number(pvText) : prev.pv
+                        }));
+                    }
+                };
+
+                const observer = new MutationObserver(syncStats);
+                observer.observe(sink, { childList: true, subtree: true, characterData: true });
+                const poll = setInterval(syncStats, 400);
+                const fallbackTimer = setTimeout(() => {
+                    if (!resolved) {
+                        setVisitStats(prev => prev.mode === 'loading' ? { ...prev, mode: 'offline' } : prev);
+                    }
+                    clearInterval(poll);
+                }, 4500);
+
+                return () => {
+                    observer.disconnect();
+                    clearInterval(poll);
+                    clearTimeout(fallbackTimer);
+                    try { document.body.removeChild(script); } catch (e) {}
+                    try { document.body.removeChild(sink); } catch (e) {}
+                };
             }, []);
 
             // 取得目前作用中的系統物件
@@ -2246,9 +2296,19 @@
                                 <div className="flex-1 w-full">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <Activity className="w-6 h-6 text-blue-600 flex-shrink-0" />
-                                        <h1 className="text-xl md:text-2xl font-bold text-gray-800">啓仲哥的 消防水系統計算機</h1>
-                                        <span className="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">測試版</span>
+                                        <h1 className="text-xl md:text-2xl font-bold text-gray-800">消防水系統設計工作台</h1>
+                                        <span className="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">v3.0</span>
                                         <span className="text-[11px] text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full no-print">● 自動暫存</span>
+                                        <span className="inline-flex items-center gap-1 text-[11px] text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full no-print" title={visitStats.mode === 'cloud' ? '全站雲端獨立使用人數 (Vercount)' : '本機開啟計次（部署至 GitHub Pages 後自動啟用全站真實使用人數）'}>
+                                            <Eye className="w-3.5 h-3.5 text-blue-600" />
+                                            {visitStats.mode === 'cloud' ? (
+                                                <>使用人數 <strong className="font-mono">{(visitStats.uv ?? 0).toLocaleString()}</strong> 人</>
+                                            ) : visitStats.mode === 'loading' ? (
+                                                <>統計載入中...</>
+                                            ) : (
+                                                <>本機開啟 <strong className="font-mono">{visitStats.localCount}</strong> 次</>
+                                            )}
+                                        </span>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-2 mt-2">
                                         <input
@@ -4389,15 +4449,31 @@
                             </div>
                         )}
 
-                        {/* Footer */}
+                        {/* Footer + 使用人數計數器 */}
                         <div className="mt-6 pt-5 border-t border-gray-200 text-center text-xs text-gray-500 pb-6">
-                            <div className="flex justify-center items-center gap-2 mb-1.5 no-print">
-                                <span id="busuanzi_container_site_uv" style={{ display: 'none' }}>
-                                    <span className="flex items-center gap-1 bg-slate-100 px-3 py-1 rounded-full">
+                            <div className="flex flex-wrap justify-center items-center gap-2 mb-2 no-print">
+                                {visitStats.mode === 'cloud' ? (
+                                    <>
+                                        <span className="inline-flex items-center gap-1.5 bg-white border border-blue-200 px-3 py-1 rounded-full shadow-sm text-slate-600">
+                                            <Eye className="w-3.5 h-3.5 text-blue-600" />
+                                            累計使用人數：<strong className="font-mono text-blue-700 text-sm">{(visitStats.uv ?? 0).toLocaleString()}</strong> 人
+                                        </span>
+                                        <span className="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-sm text-slate-600">
+                                            累計瀏覽人次：<strong className="font-mono text-slate-800 text-sm">{(visitStats.pv ?? 0).toLocaleString()}</strong> 次
+                                        </span>
+                                    </>
+                                ) : visitStats.mode === 'loading' ? (
+                                    <span className="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-slate-500">
                                         <Eye className="w-3.5 h-3.5 text-blue-500" />
-                                        總訪客人數: <span id="busuanzi_value_site_uv" className="font-bold text-blue-600">--</span> 人次
+                                        正在載入全站使用人數統計...
                                     </span>
-                                </span>
+                                ) : (
+                                    <span className="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-sm text-slate-600">
+                                        <Eye className="w-3.5 h-3.5 text-blue-600" />
+                                        {visitStats.mode === 'local' ? '本機預覽' : '離線模式'}：本機累計開啟 <strong className="font-mono text-blue-700">{visitStats.localCount}</strong> 次
+                                        <span className="text-[11px] text-slate-400">（上傳至 GitHub Pages 後自動顯示全站真實使用人數）</span>
+                                    </span>
+                                )}
                             </div>
                             <p>© {new Date().getFullYear()} 消防水系統設計工作台 v3.0 | Design by {project.designer}</p>
                         </div>
